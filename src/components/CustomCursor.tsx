@@ -1,30 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 
-type CursorVariant = 'default' | 'interactive' | 'inspect';
-
 export function CustomCursor() {
   const [enabled, setEnabled] = useState(false);
-  const dotRef = useRef<HTMLDivElement | null>(null);
-  const reticleRef = useRef<HTMLDivElement | null>(null);
+  const spriteRef = useRef<HTMLDivElement | null>(null);
+  const arrowRef = useRef<HTMLImageElement | null>(null);
+  const pointerRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     const updateEnabled = () => {
-      const active = finePointer.matches && !reducedMotion.matches;
+      const active = finePointer.matches;
       setEnabled(active);
       document.body.classList.toggle('custom-cursor-active', active);
     };
 
     updateEnabled();
     finePointer.addEventListener('change', updateEnabled);
-    reducedMotion.addEventListener('change', updateEnabled);
 
     return () => {
       document.body.classList.remove('custom-cursor-active');
       finePointer.removeEventListener('change', updateEnabled);
-      reducedMotion.removeEventListener('change', updateEnabled);
     };
   }, []);
 
@@ -33,91 +29,80 @@ export function CustomCursor() {
 
     let mouseX = -100;
     let mouseY = -100;
-    let reticleX = -100;
-    let reticleY = -100;
     let visible = false;
+    let isPointer = false;
     let pressed = false;
-    let variant: CursorVariant = 'default';
     let rafId = 0;
 
-    const applyVariantClasses = () => {
-      const reticle = reticleRef.current;
-      const dot = dotRef.current;
-      if (!reticle || !dot) return;
-
-      reticle.dataset.variant = variant;
-      reticle.dataset.pressed = pressed ? 'true' : 'false';
-      dot.dataset.variant = variant;
-
-      const opacity = visible ? '1' : '0';
-      reticle.style.opacity = opacity;
-      dot.style.opacity = opacity;
+    const isInteractive = (target: EventTarget | null): boolean => {
+      if (!(target instanceof Element)) return false;
+      return Boolean(
+        target.closest(
+          'a, button, [role="tab"], [role="button"], .cursor-pointer, label, select, summary, input[type="submit"], input[type="button"]'
+        )
+      );
     };
 
-    const resolveVariant = (target: EventTarget | null): CursorVariant => {
-      if (!(target instanceof Element)) return 'default';
-      if (target.closest('a, button, [role="tab"], [role="button"], input, summary')) {
-        return 'interactive';
+    const syncState = () => {
+      const wrap = spriteRef.current;
+      const arrow = arrowRef.current;
+      const hand = pointerRef.current;
+      if (!wrap || !arrow || !hand) return;
+
+      wrap.style.opacity = visible ? '1' : '0';
+      arrow.style.opacity = isPointer ? '0' : '1';
+      hand.style.opacity = isPointer ? '1' : '0';
+    };
+
+    const renderPosition = () => {
+      rafId = 0;
+      const wrap = spriteRef.current;
+      if (!wrap) return;
+      const offsetX = isPointer ? -6 : -3;
+      const offsetY = -2;
+      const scale = pressed ? 0.88 : 1;
+      wrap.style.transform = `translate3d(${mouseX + offsetX}px, ${mouseY + offsetY}px, 0) scale(${scale})`;
+    };
+
+    const scheduleRender = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(renderPosition);
       }
-      if (target.closest('[data-cursor="inspect"]')) {
-        return 'inspect';
-      }
-      return 'default';
     };
 
     const onPointerMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
       mouseX = e.clientX;
       mouseY = e.clientY;
-      if (!visible) {
-        reticleX = mouseX;
-        reticleY = mouseY;
-        visible = true;
-      }
-      variant = resolveVariant(e.target);
-      applyVariantClasses();
+      visible = true;
+      isPointer = isInteractive(e.target);
+      syncState();
+      scheduleRender();
     };
 
     const onPointerDown = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
       pressed = true;
-      applyVariantClasses();
+      scheduleRender();
     };
 
     const onPointerUp = () => {
       pressed = false;
-      applyVariantClasses();
+      scheduleRender();
     };
 
     const onMouseLeave = () => {
       visible = false;
-      applyVariantClasses();
-    };
-
-    const tick = () => {
-      reticleX += (mouseX - reticleX) * 0.18;
-      reticleY += (mouseY - reticleY) * 0.18;
-
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
-      }
-
-      if (reticleRef.current) {
-        const scale = pressed ? 0.84 : 1;
-        reticleRef.current.style.transform = `translate3d(${reticleX}px, ${reticleY}px, 0) translate(-50%, -50%) scale(${scale})`;
-      }
-
-      rafId = requestAnimationFrame(tick);
+      syncState();
     };
 
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('pointerdown', onPointerDown, { passive: true });
     window.addEventListener('pointerup', onPointerUp, { passive: true });
     document.documentElement.addEventListener('mouseleave', onMouseLeave);
-    rafId = requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
       window.removeEventListener('pointerup', onPointerUp);
@@ -128,26 +113,28 @@ export function CustomCursor() {
   if (!enabled) return null;
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-[90]" aria-hidden="true">
-      {/* Outer Spring-Lerped Architectural Reticle */}
+    <div className="pointer-events-none fixed inset-0 z-[95]" aria-hidden="true">
       <div
-        ref={reticleRef}
-        data-variant="default"
-        data-pressed="false"
+        ref={spriteRef}
         style={{ opacity: 0 }}
-        className="hermes-cursor-reticle fixed top-0 left-0 will-change-transform"
+        className="custom-cursor-sprite fixed top-0 left-0 w-[30px] h-[30px] origin-top-left will-change-transform select-none"
       >
-        <span className="hermes-cursor-cross-h" />
-        <span className="hermes-cursor-cross-v" />
+        <img
+          ref={arrowRef}
+          src="/media/cursor-arrow.png"
+          alt=""
+          draggable={false}
+          className="absolute inset-0 w-[28px] h-[28px] object-contain transition-opacity duration-75"
+        />
+        <img
+          ref={pointerRef}
+          src="/media/cursor-pointer.png"
+          alt=""
+          draggable={false}
+          style={{ opacity: 0 }}
+          className="absolute inset-0 w-[30px] h-[30px] object-contain transition-opacity duration-75"
+        />
       </div>
-
-      {/* Instant Center Precision Dot */}
-      <div
-        ref={dotRef}
-        data-variant="default"
-        style={{ opacity: 0 }}
-        className="hermes-cursor-dot fixed top-0 left-0 will-change-transform"
-      />
     </div>
   );
 }

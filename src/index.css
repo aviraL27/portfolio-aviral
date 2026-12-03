@@ -255,7 +255,7 @@ button:focus-visible {
   }
 }
 
-/* Hermes Precision Reticle Cursor (desktop fine pointers only) */
+/* Custom Holographic Sprite Cursor (desktop fine pointers only) */
 @media (hover: hover) and (pointer: fine) {
   body.custom-cursor-active,
   body.custom-cursor-active * {
@@ -263,68 +263,9 @@ button:focus-visible {
   }
 }
 
-.hermes-cursor-dot {
-  width: 4px;
-  height: 4px;
-  border-radius: 1px;
-  background-color: var(--ink-cream);
-  transition: opacity 150ms var(--ease), background-color 150ms var(--ease);
-}
-
-.hermes-cursor-dot[data-variant="interactive"] {
-  background-color: var(--ink-primary);
-}
-
-.hermes-cursor-reticle {
-  width: 24px;
-  height: 24px;
-  border: 1px solid var(--accent-cobalt-soft);
-  border-radius: 3px;
-  background-color: transparent;
-  transition: width 180ms var(--ease), height 180ms var(--ease),
-    border-color 180ms var(--ease), background-color 180ms var(--ease),
-    opacity 150ms var(--ease);
-}
-
-.hermes-cursor-reticle[data-variant="interactive"] {
-  width: 34px;
-  height: 34px;
-  border-color: var(--accent-cobalt);
-  background-color: rgba(11, 36, 251, 0.14);
-}
-
-.hermes-cursor-reticle[data-variant="inspect"] {
-  width: 36px;
-  height: 36px;
-  border-color: var(--ink-cream);
-  background-color: rgba(232, 220, 196, 0.08);
-}
-
-.hermes-cursor-cross-h,
-.hermes-cursor-cross-v {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  background-color: var(--ink-cream);
-  opacity: 0;
-  transition: opacity 150ms var(--ease);
-}
-
-.hermes-cursor-cross-h {
-  width: 12px;
-  height: 1px;
-  transform: translate(-50%, -50%);
-}
-
-.hermes-cursor-cross-v {
-  width: 1px;
-  height: 12px;
-  transform: translate(-50%, -50%);
-}
-
-.hermes-cursor-reticle[data-variant="inspect"] .hermes-cursor-cross-h,
-.hermes-cursor-reticle[data-variant="inspect"] .hermes-cursor-cross-v {
-  opacity: 0.9;
+.custom-cursor-sprite {
+  filter: drop-shadow(0 4px 10px rgba(11, 36, 251, 0.28));
+  transition: opacity 120ms var(--ease);
 }
 
 /* Hermes Precision Reticle Cursor (Desktop fine pointers only) */

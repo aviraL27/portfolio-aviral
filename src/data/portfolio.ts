@@ -218,7 +218,7 @@ export const STACK_QUADRANTS: StackQuadrant[] = [
   },
   {
     category: 'Frontend & Motion',
-    items: ['React.js', 'Vite', 'Tailwind CSS', 'Three.js', 'Zustand', 'Lenis'],
+    items: ['React.js', 'Vite', 'Tailwind CSS', 'Zustand', 'Lenis'],
     footerLabel: 'react · vite · canvas',
     iconKey: 'frontend',
   },

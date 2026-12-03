@@ -16,7 +16,7 @@ const NAV_LEFT = [
 
 const NAV_RIGHT = [
   { label: 'SYSTEMS', id: 'systems' },
-  { label: 'ARCHIVE', id: 'archive' },
+  { label: 'STACK', id: 'stack' },
 ];
 
 export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
@@ -166,7 +166,7 @@ export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
       {menuOpen && (
         <div className="md:hidden border-t border-[var(--rule-hairline)] bg-[var(--bg-obsidian)]/96 backdrop-blur-md">
           <div className="shell-container py-4 flex flex-col gap-1">
-            {[...NAV_LEFT, ...NAV_RIGHT, { label: 'STACK & FAQ', id: 'stack' }].map(
+            {[...NAV_LEFT, ...NAV_RIGHT].map(
               (item) => (
                 <button
                   key={item.id}

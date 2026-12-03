@@ -26,7 +26,7 @@ export function ExperienceAndStack() {
       className="section-band border-b border-[var(--rule-hairline)]"
     >
       <div className="editorial-container space-y-16 sm:space-y-20">
-        {/* Experience & Competitive Arena (piyushgarg.dev 2-column Cohorts layout) */}
+        {/* Experience & Competitive Arena */}
         <div>
           <h2 className="eyebrow text-[var(--ink-primary)]">
             EXPERIENCE &amp; COMPETITIVE ARENA
@@ -77,37 +77,29 @@ export function ExperienceAndStack() {
           </div>
         </div>
 
-        {/* Technical Stack (piyushgarg.dev 2x2 Courses grid) */}
+        {/* Technical Stack (2x2 clean grid without descriptions) */}
         <div>
-          <div className="flex items-center justify-between gap-4 mb-6">
-            <div>
-              <h2 className="eyebrow text-[var(--ink-primary)]">
-                TECHNICAL STACK
-              </h2>
-              <p className="mt-2 text-sm sm:text-[15px] text-[var(--ink-muted)]">
-                Core languages, frameworks, queues, and infrastructure I build with daily.
-              </p>
-            </div>
+          <div className="mb-6">
+            <h2 className="eyebrow text-[var(--ink-primary)]">
+              TECHNICAL STACK
+            </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {STACK_QUADRANTS.map((q) => {
               const Icon = STACK_ICONS[q.iconKey];
               return (
-                <div key={q.category} className="surface-card p-5 flex flex-col justify-between">
+                <div
+                  key={q.category}
+                  className="surface-card p-5 flex flex-col justify-between"
+                >
                   <div>
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
-                        <Icon className="w-4 h-4 text-[var(--accent-cobalt-soft)] shrink-0" />
-                        <h3 className="text-base font-semibold text-[var(--ink-primary)]">
-                          {q.category}
-                        </h3>
-                      </div>
+                    <div className="flex items-center gap-2.5">
+                      <Icon className="w-4 h-4 text-[var(--accent-cobalt-soft)] shrink-0" />
+                      <h3 className="text-base font-semibold text-[var(--ink-primary)]">
+                        {q.category}
+                      </h3>
                     </div>
-
-                    <p className="mt-2.5 text-sm leading-[1.6] text-[var(--ink-muted)]">
-                      {q.summary}
-                    </p>
 
                     <div className="mt-4 flex flex-wrap gap-1.5">
                       {q.items.map((tech) => (

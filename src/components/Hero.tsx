@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { ArrowDown, ArrowUpRight, Check, Copy, Terminal } from 'lucide-react';
-import { HashScrambleText } from './HashScrambleText';
-import { PROFILE, TERMINAL_TABS } from '../data/portfolio';
+import { HERO_FIGURE_VIDEO, PROFILE, TERMINAL_TABS } from '../data/portfolio';
+import { LazyVideo } from './LazyVideo';
 
 interface HeroProps {
   onExploreSystems: () => void;
 }
 
 export function Hero({ onExploreSystems }: HeroProps) {
-  const [activeTabId, setActiveTabId] = useState<(typeof TERMINAL_TABS)[number]['id']>('cli');
+  const [activeTabId, setActiveTabId] =
+    useState<(typeof TERMINAL_TABS)[number]['id']>('cli');
   const [copied, setCopied] = useState(false);
 
   const activeTab =
@@ -30,29 +31,32 @@ export function Hero({ onExploreSystems }: HeroProps) {
       className="relative pt-8 pb-16 sm:pt-14 sm:pb-24 border-b border-[var(--rule-hairline)]"
     >
       <div className="shell-container grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        {/* Left Editorial Column (Hermes Hero rhythm + piyushgarg.dev voice) */}
-        <div className="lg:col-span-6 flex flex-col items-start">
-          <div className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-[var(--radius-sm)] border border-[var(--rule-edge)] bg-[var(--bg-well)] mb-6">
-            <span className="eyebrow text-[var(--ink-muted)]">HANDLE //</span>
-            <HashScrambleText
-              primary={PROFILE.handlePrimary}
-              secondary={PROFILE.handleSecondary}
-              showIndicator
-              className="text-xs font-medium text-[var(--ink-primary)]"
-            />
+        {/* Left Column: Crimson Halftone Figure + Intro + Terminal Box */}
+        <div className="lg:col-span-5 flex flex-col items-start">
+          <div className="flex items-center gap-4 mb-6">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-[var(--radius-sm)] overflow-hidden border border-[var(--accent-cobalt)]/60 bg-[#050712]">
+              <LazyVideo
+                src={HERO_FIGURE_VIDEO}
+                title="Crimson halftone motion figure"
+                eager
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            <div>
+              <h1 className="display-section uppercase tracking-tight">
+                {PROFILE.name}
+              </h1>
+              <p className="mt-1 font-mono-tech text-xs text-[var(--ink-muted)]">
+                Software Engineer · IIIT Nagpur
+              </p>
+            </div>
           </div>
 
-          <h1 className="display-hero uppercase tracking-tight">
-            The Engineer
-            <br />
-            Who Ships
-            <br />
-            At Scale.
-          </h1>
-
-          <p className="mt-6 max-w-[48ch] text-base sm:text-[1.0625rem] leading-[1.65] text-[var(--ink-text)]">
-            I build resilient backend systems, multi-tenant LLM infrastructure, and
-            fast developer software. Computer Science undergrad at{' '}
+          <p className="max-w-[46ch] text-base sm:text-[1.0625rem] leading-[1.65] text-[var(--ink-text)]">
+            I build fault-tolerant AI infrastructure, backend &amp; database
+            systems, and software engineering products. Computer Science
+            undergrad at{' '}
             <span className="text-[var(--ink-primary)] font-medium">
               IIIT Nagpur
             </span>{' '}
@@ -60,7 +64,7 @@ export function Hero({ onExploreSystems }: HeroProps) {
             <span className="text-[var(--ink-primary)] font-medium">Elevate</span>.
           </p>
 
-          {/* Hermes-style Primary Action Row */}
+          {/* Primary Action Row */}
           <div className="mt-8 flex flex-wrap items-center gap-3 w-full sm:w-auto">
             <button
               type="button"
@@ -82,7 +86,7 @@ export function Hero({ onExploreSystems }: HeroProps) {
             </a>
           </div>
 
-          {/* Hermes "INSTALL VIA TERMINAL" Tabbed Command Box */}
+          {/* Hermes Terminal Connect Box */}
           <div className="mt-10 w-full max-w-[520px]">
             <div className="flex items-center gap-2 eyebrow mb-2.5">
               <Terminal className="w-3.5 h-3.5 text-[var(--accent-cobalt-soft)]" />
@@ -131,24 +135,14 @@ export function Hero({ onExploreSystems }: HeroProps) {
           </div>
         </div>
 
-        {/* Right Artwork Column (landing.webp) */}
-        <div className="lg:col-span-6">
-          <div className="relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--accent-cobalt)]/50 bg-[var(--bg-well)] shadow-[0_24px_64px_rgba(11,36,251,0.16)]">
+        {/* Right Artwork Column (Larger landing.webp with no bottom caption bar) */}
+        <div className="lg:col-span-7">
+          <div className="relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--accent-cobalt)]/50 bg-[var(--bg-well)] shadow-[0_24px_64px_rgba(11,36,251,0.18)]">
             <img
               src="/media/landing.webp"
               alt="Cobalt stippled engraving of horsemen riding across an expansive starburst horizon"
-              className="w-full h-auto block object-cover aspect-[16/10] sm:aspect-[16/11]"
+              className="w-full h-auto block object-cover aspect-[16/10]"
             />
-
-            {/* Subtle engraving HUD bar */}
-            <div className="px-4 py-2.5 bg-[var(--bg-obsidian)]/90 border-t border-[var(--rule-hairline)] flex items-center justify-between gap-4">
-              <span className="eyebrow text-[var(--ink-cream)]">
-                FIG. 00 // APOCALYPSE — HORIZON
-              </span>
-              <span className="eyebrow text-[var(--ink-muted)] hidden sm:inline">
-                21.1458° N · NAGPUR
-              </span>
-            </div>
           </div>
         </div>
       </div>

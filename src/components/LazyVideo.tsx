@@ -4,9 +4,15 @@ interface LazyVideoProps {
   src: string;
   className?: string;
   title?: string;
+  eager?: boolean;
 }
 
-export function LazyVideo({ src, className = '', title }: LazyVideoProps) {
+export function LazyVideo({
+  src,
+  className = '',
+  title,
+  eager = false,
+}: LazyVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   useEffect(() => {
@@ -17,6 +23,12 @@ export function LazyVideo({ src, className = '', title }: LazyVideoProps) {
       '(prefers-reduced-motion: reduce)'
     ).matches;
     if (prefersReduced) return;
+
+    if (eager) {
+      el.play().catch(() => {
+        // Autoplay fallback ignored cleanly on restricted browsers
+      });
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -35,17 +47,18 @@ export function LazyVideo({ src, className = '', title }: LazyVideoProps) {
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, []);
+  }, [eager]);
 
   return (
     <video
       ref={videoRef}
       src={src}
       title={title}
+      autoPlay={eager}
       muted
       loop
       playsInline
-      preload="metadata"
+      preload={eager ? 'auto' : 'metadata'}
       className={className}
     />
   );

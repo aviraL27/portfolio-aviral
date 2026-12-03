@@ -22,7 +22,7 @@ export function Footer({ onScrollTo }: FooterProps) {
         <div className="absolute inset-0 bg-gradient-to-b from-[#0B24FB]/35 via-[#0B24FB]/70 to-[#0B24FB]" />
       </div>
 
-      {/* Massive Low-Opacity Watermark (Hermes Agent "Nous Research" treatment) */}
+      {/* Massive Low-Opacity Watermark */}
       <div
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-x-0 top-14 sm:top-10 flex justify-center overflow-hidden"
@@ -33,7 +33,7 @@ export function Footer({ onScrollTo }: FooterProps) {
       </div>
 
       <div className="relative z-10 shell-container">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-10 pb-16 sm:pb-24">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-10 pb-16 sm:pb-24">
           {/* Brand Crest Column */}
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
             <div className="inline-flex flex-col items-start border border-white/60 bg-black/20 px-3 py-2.5 rounded-[var(--radius-sm)]">
@@ -47,7 +47,7 @@ export function Footer({ onScrollTo }: FooterProps) {
               </span>
             </div>
             <p className="mt-4 font-mono-tech text-[10px] tracking-[0.14em] uppercase text-white/85">
-              SYSTEMS · AI · FULL-STACK
+              SYSTEMS · AI · SOFTWARE ENGINEER
             </p>
           </div>
 
@@ -97,10 +97,10 @@ export function Footer({ onScrollTo }: FooterProps) {
               <li>
                 <button
                   type="button"
-                  onClick={() => onScrollTo('archive')}
+                  onClick={() => onScrollTo('stack')}
                   className="hover:underline cursor-pointer"
                 >
-                  MOTION ARCHIVE
+                  STACK &amp; FAQ
                 </button>
               </li>
             </ul>
@@ -210,26 +210,10 @@ export function Footer({ onScrollTo }: FooterProps) {
               </li>
             </ul>
           </div>
-
-          {/* Column 4 */}
-          <div>
-            <p className="font-mono-tech text-[10px] tracking-[0.14em] uppercase text-white/70 mb-2">
-              CAMPUS
-            </p>
-            <h3 className="font-display text-3xl font-medium mb-4">
-              IIIT Nagpur
-            </h3>
-            <ul className="space-y-2 font-mono-tech text-[11px] tracking-[0.1em] uppercase text-white/90">
-              <li>B.TECH CSE (2025–)</li>
-              <li>ELEVATE TECH OPS</li>
-              <li>CGPA 8.2 / 10</li>
-              <li>NAGPUR, INDIA</li>
-            </ul>
-          </div>
         </div>
 
-        {/* Bottom Meta Row */}
-        <div className="pt-8 border-t border-white/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+        {/* Bottom Social Row */}
+        <div className="pt-8 border-t border-white/25 flex items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <a
               href={PROFILE.githubUrl}
@@ -265,12 +249,6 @@ export function Footer({ onScrollTo }: FooterProps) {
             >
               <Mail className="w-4 h-4" />
             </a>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-8 gap-y-2 font-mono-tech text-[10px] tracking-[0.14em] uppercase text-white/85">
-            <span>© 2026 AVIRAL JOSHI</span>
-            <span>HANDLE: APOCALYPSE</span>
-            <span>BUILT WITH REACT + LENIS</span>
           </div>
         </div>
       </div>

@@ -9,19 +9,18 @@ export function SystemsShowcase() {
       className="section-band bg-[var(--bg-surface)]/55 border-b border-[var(--rule-hairline)]"
     >
       <div className="shell-container">
-        {/* Hermes Features Section Heading */}
         <div className="max-w-[680px] mb-12 sm:mb-16">
           <div className="flex items-center gap-2.5 eyebrow text-[var(--accent-cobalt-soft)] mb-3">
             <span>02 // PRODUCTS &amp; SYSTEMS</span>
           </div>
           <h2 className="display-section">Systems I&apos;ve Built</h2>
           <p className="mt-3 text-base text-[var(--ink-muted)]">
-            Production backends, multi-tenant gateways, verification pipelines, and
-            developer tools engineered for reliability and throughput.
+            Production backends, multi-tenant gateways, database pipelines, and
+            developer software engineered for reliability and throughput.
           </p>
         </div>
 
-        {/* Hermes 3x2 Numbered Grid with Live Video Viewports */}
+        {/* 3x2 Grid with Clean Unique Video Frames */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
           {SYSTEMS.map((sys) => (
             <article
@@ -29,9 +28,11 @@ export function SystemsShowcase() {
               className="group flex flex-col justify-between surface-card p-5 sm:p-6"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="eyebrow text-[var(--ink-muted)]">{sys.tag}</span>
-                  <div className="flex items-center gap-2">
+                <div className="flex items-start justify-between gap-3 mb-2">
+                  <h3 className="font-display text-3xl sm:text-[2.15rem] font-medium leading-[1.05] text-[var(--ink-primary)]">
+                    {sys.name}
+                  </h3>
+                  <div className="flex items-center gap-2 shrink-0">
                     {sys.liveUrl && (
                       <a
                         href={sys.liveUrl}
@@ -55,15 +56,10 @@ export function SystemsShowcase() {
                   </div>
                 </div>
 
-                <h3 className="font-display text-3xl sm:text-[2.15rem] font-medium leading-[1.05] text-[var(--ink-primary)]">
-                  {sys.name}
-                </h3>
-
-                <p className="mt-2.5 text-sm leading-[1.6] text-[var(--ink-text)]">
+                <p className="mt-2 text-sm leading-[1.6] text-[var(--ink-text)]">
                   {sys.description}
                 </p>
 
-                {/* Metrics Chips */}
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {sys.metrics.map((metric) => (
                     <span
@@ -74,9 +70,13 @@ export function SystemsShowcase() {
                     </span>
                   ))}
                 </div>
+
+                <p className="mt-3 font-mono-tech text-[11px] text-[var(--ink-muted)] truncate">
+                  {sys.stack.slice(0, 4).join(' · ')}
+                </p>
               </div>
 
-              {/* Square Video Viewport (Hermes artwork frame style) */}
+              {/* Clean Video Viewport with Zero Overlay Text */}
               <div className="mt-5">
                 <div className="relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-hairline)] bg-[#050712] aspect-square">
                   <LazyVideo
@@ -84,15 +84,6 @@ export function SystemsShowcase() {
                     title={sys.name}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#060918]/75 via-transparent to-transparent" />
-                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2">
-                    <span className="font-mono-tech text-[10px] text-white/80 truncate">
-                      {sys.domainLabel}
-                    </span>
-                    <span className="font-mono-tech text-[10px] text-[var(--ink-cream)] shrink-0">
-                      {sys.stack.slice(0, 3).join(' · ')}
-                    </span>
-                  </div>
                 </div>
               </div>
             </article>

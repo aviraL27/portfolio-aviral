@@ -1,6 +1,5 @@
 export interface ProjectSystem {
   index: string;
-  tag: string;
   name: string;
   tagline: string;
   description: string;
@@ -29,7 +28,6 @@ export interface ArenaCard {
 
 export interface StackQuadrant {
   category: string;
-  summary: string;
   items: string[];
   footerLabel: string;
   iconKey: 'languages' | 'frontend' | 'backend' | 'infra';
@@ -40,13 +38,10 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface ArchiveClip {
+export interface GalleryClip {
   id: string;
-  code: string;
-  title: string;
-  subtitle: string;
-  category: 'Systems' | 'ASCII / Dither' | 'Editorial';
   src: string;
+  alt: string;
   aspect: 'square' | 'portrait';
 }
 
@@ -54,8 +49,8 @@ export const PROFILE = {
   handlePrimary: 'apocalypse',
   handleSecondary: 'aviral',
   name: 'Aviral Joshi',
-  role: 'Software Engineer, Systems Builder, Competitive Programmer',
-  bio: 'I build fault-tolerant AI infrastructure, real-time telemetry pipelines, and full-stack software. Computer Science undergrad at IIIT Nagpur and Head of Technical Operations at Elevate.',
+  role: 'Software Engineer, Backend & Database Architect',
+  bio: 'I build fault-tolerant AI infrastructure, backend & database systems, and software engineering products. Computer Science undergrad at IIIT Nagpur and Head of Technical Operations at Elevate.',
   education: 'IIIT Nagpur · B.Tech CSE (CGPA 8.2/10)',
   email: 'aviral270406@gmail.com',
   githubUsername: 'aviraL27',
@@ -87,9 +82,11 @@ export const TERMINAL_TABS = [
   },
 ] as const;
 
+export const HERO_FIGURE_VIDEO = '/media/crimson-mask.mp4';
+
 export const HIGHLIGHTS: HighlightRow[] = [
   {
-    title: 'Multi-Tenant LLM Gateway — SSE Streaming, Provider Failover & BullMQ Telemetry',
+    title: 'Multi-Tenant LLM Gateway — SSE Streaming, Provider Failover & BullMQ',
     detail: '40% fewer failed requests · 50% throughput lift · 25% lower average latency',
     date: '2026',
     url: 'https://github.com/aviraL27/llm-gateway',
@@ -109,7 +106,7 @@ export const HIGHLIGHTS: HighlightRow[] = [
   {
     title: 'Elevate (IIIT Nagpur) — Head of Technical Operations',
     detail: 'Leading technical operations, engineering workshops, and campus product builds',
-    date: '2025 – Present',
+    date: 'Aug 2026 – Present',
     url: 'https://github.com/aviraL27',
   },
 ];
@@ -117,7 +114,6 @@ export const HIGHLIGHTS: HighlightRow[] = [
 export const SYSTEMS: ProjectSystem[] = [
   {
     index: '#1',
-    tag: '#1 PROXY & ROUTING',
     name: 'Multi-Tenant LLM Gateway',
     tagline: 'Unified inference router across OpenAI, Anthropic & Gemini.',
     description:
@@ -131,7 +127,6 @@ export const SYSTEMS: ProjectSystem[] = [
   },
   {
     index: '#2',
-    tag: '#2 REALTIME TELEMETRY',
     name: 'Analytiq',
     tagline: 'Privacy-focused analytics SaaS built for 100K+ events.',
     description:
@@ -144,7 +139,6 @@ export const SYSTEMS: ProjectSystem[] = [
   },
   {
     index: '#3',
-    tag: '#3 CRYPTOGRAPHIC TRUST',
     name: 'SatyaPramaan',
     tagline: 'Document issuance, async OCR & tamper audit ledger.',
     description:
@@ -158,7 +152,6 @@ export const SYSTEMS: ProjectSystem[] = [
   },
   {
     index: '#4',
-    tag: '#4 LOCAL VECTOR ENGINE',
     name: 'ReadEasy',
     tagline: 'Restyle PDFs locally while preserving vector sharpness.',
     description:
@@ -172,11 +165,10 @@ export const SYSTEMS: ProjectSystem[] = [
   },
   {
     index: '#5',
-    tag: '#5 OPERATIONS COMMAND',
     name: 'FleetTrack',
-    tagline: 'Multi-tenant fleet telemetry & dispatch command center.',
+    tagline: 'Multi-tenant fleet dispatch & tracking command center.',
     description:
-      'Real-time fleet operations platform with live telemetry visualization, OTP-backed recovery, role-scoped tenant isolation, and responsive dispatch workflows built on MERN.',
+      'Real-time fleet operations platform with live tracking visualization, OTP-backed recovery, role-scoped tenant isolation, and responsive dispatch workflows built on Node.js, Express, and MongoDB.',
     metrics: ['Multi-tenant ops', 'OTP verification', 'Live dispatch UI'],
     stack: ['React', 'Express', 'MongoDB', 'Node.js'],
     videoSrc: '/media/fleet-archer.mp4',
@@ -186,7 +178,6 @@ export const SYSTEMS: ProjectSystem[] = [
   },
   {
     index: '#6',
-    tag: '#6 SPATIAL & LEGAL AI',
     name: '3D UPLIN & IssuePilot',
     tagline: 'National Hackathon builds across Spatial 3D & OSS tooling.',
     description:
@@ -206,7 +197,7 @@ export const ARENA_CARDS: ArenaCard[] = [
     title: 'Head of Technical Operations — Elevate',
     description:
       'Leading engineering execution, technical architecture reviews, and developer initiatives at Elevate, the Web Development Club of IIIT Nagpur.',
-    meta: 'IIIT Nagpur · Aug 2025 – Present',
+    meta: 'IIIT Nagpur · Aug 2026 – Present',
     url: 'https://github.com/aviraL27',
   },
   {
@@ -221,32 +212,24 @@ export const ARENA_CARDS: ArenaCard[] = [
 export const STACK_QUADRANTS: StackQuadrant[] = [
   {
     category: 'Languages',
-    summary:
-      'Systems-level performance with C++ and Python paired with strict end-to-end TypeScript across web and API boundaries.',
     items: ['C++', 'Python', 'TypeScript', 'JavaScript', 'SQL', 'HTML / CSS'],
     footerLabel: 'systems.cpp · types.ts',
     iconKey: 'languages',
   },
   {
     category: 'Frontend & Motion',
-    summary:
-      'Responsive, mobile-first interfaces built with React, Vite, Tailwind CSS, Canvas/WebGL shaders, and inertial scroll.',
     items: ['React.js', 'Vite', 'Tailwind CSS', 'Three.js', 'Zustand', 'Lenis'],
     footerLabel: 'react · vite · canvas',
     iconKey: 'frontend',
   },
   {
     category: 'Backend & Queues',
-    summary:
-      'Asynchronous event pipelines, SSE streaming proxies, WebSocket broadcasts, and resilient multi-tenant REST APIs.',
     items: ['Node.js', 'Express.js', 'FastAPI', 'BullMQ', 'Socket.io', 'SSE'],
     footerLabel: 'node · bullmq · sse',
     iconKey: 'backend',
   },
   {
     category: 'Data & Infrastructure',
-    summary:
-      'Time-series hypertables, caching layers, Row-Level Security, containerized deployments, and serverless edge hosting.',
     items: ['PostgreSQL', 'TimescaleDB', 'Redis', 'MongoDB', 'Supabase', 'Docker · Vercel'],
     footerLabel: 'postgres · redis · docker',
     iconKey: 'infra',
@@ -262,12 +245,7 @@ export const FAQS: FaqItem[] = [
   {
     question: 'What kind of engineering problems do you focus on?',
     answer:
-      'I gravitate toward multi-tenant backend architecture, AI routing & observability (like my LLM Gateway with SSE fallback and PII redaction), high-throughput time-series ingestion, and clean developer tools.',
-  },
-  {
-    question: 'How is the live GitHub contribution heatmap fetched safely?',
-    answer:
-      'A Vercel serverless route (/api/github-heatmap) reads GITHUB_TOKEN strictly on the server via environment variables and queries GitHub GraphQL contributionsCollection with edge caching — zero tokens ever touch browser JavaScript.',
+      'I gravitate toward multi-tenant backend architecture, database systems, AI routing & observability (like my LLM Gateway with SSE fallback and PII redaction), and clean developer tools.',
   },
   {
     question: 'Are you open to internships, research, or product collaborations?',
@@ -276,86 +254,17 @@ export const FAQS: FaqItem[] = [
   },
 ];
 
-export const ARCHIVE_CLIPS: ArchiveClip[] = [
+export const GALLERY_CLIPS: GalleryClip[] = [
   {
-    id: 'clip-01',
-    code: 'ARC-01',
-    title: 'Gateway Proxy Telemetry',
-    subtitle: 'FIREWALL-6506 / PROXY-6510 / NODE-6504 bounding tracker',
-    category: 'Systems',
-    src: '/media/gateway-coin.mp4',
-    aspect: 'square',
-  },
-  {
-    id: 'clip-02',
-    code: 'ARC-02',
-    title: 'ASCII Cipher Skull',
-    subtitle: 'Monospace luminance character field study',
-    category: 'ASCII / Dither',
-    src: '/media/satya-skull.mp4',
-    aspect: 'square',
-  },
-  {
-    id: 'clip-03',
-    code: 'ARC-03',
-    title: 'Blob Telemetry Section 09',
-    subtitle: 'X-ray blue tracking field & spatial envelope',
-    category: 'Systems',
-    src: '/media/analytiq-blobs.mp4',
-    aspect: 'portrait',
-  },
-  {
-    id: 'clip-04',
-    code: 'ARC-04',
-    title: 'XI. Nothing Is Real',
-    subtitle: 'Woodcut engraving & printmaking motion study',
-    category: 'Editorial',
+    id: 'clip-hound',
     src: '/media/hound-editorial.mp4',
+    alt: 'Editorial greyhound engraving loop',
     aspect: 'portrait',
   },
   {
-    id: 'clip-05',
-    code: 'ARC-05',
-    title: 'Celestial Archer HUD',
-    subtitle: 'Starfield telemetry overlay & vector trajectory',
-    category: 'Editorial',
-    src: '/media/fleet-archer.mp4',
-    aspect: 'portrait',
-  },
-  {
-    id: 'clip-06',
-    code: 'ARC-06',
-    title: 'Point-Cloud Hand Study',
-    subtitle: 'Volumetric particle silhouette & depth pass',
-    category: 'Systems',
-    src: '/media/uplin-hand.mp4',
-    aspect: 'portrait',
-  },
-  {
-    id: 'clip-07',
-    code: 'ARC-07',
-    title: 'Crimson Halftone Figure',
-    subtitle: 'High-contrast halftone mask & orbiting nodes',
-    category: 'ASCII / Dither',
-    src: '/media/crimson-mask.mp4',
-    aspect: 'square',
-  },
-  {
-    id: 'clip-08',
-    code: 'ARC-08',
-    title: 'RGB Thermal Dither',
-    subtitle: 'Chromatic quantization & CRT scan pass',
-    category: 'ASCII / Dither',
-    src: '/media/readeasy-thermal.mp4',
-    aspect: 'square',
-  },
-  {
-    id: 'clip-09',
-    code: 'ARC-09',
-    title: 'Nocturne Mosaic Spire',
-    subtitle: 'Stained-glass particle refraction loop',
-    category: 'Editorial',
+    id: 'clip-castle',
     src: '/media/nocturne-castle.mp4',
+    alt: 'Nocturne stained-glass mosaic loop',
     aspect: 'square',
   },
 ];

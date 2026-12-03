@@ -5,7 +5,6 @@ import { ActivityHeatmap } from './components/ActivityHeatmap';
 import { ExperienceAndStack } from './components/ExperienceAndStack';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
-import { HighlightsList } from './components/HighlightsList';
 import { MotionArchive } from './components/MotionArchive';
 import { Navbar } from './components/Navbar';
 import { ProfileAndAscii } from './components/ProfileAndAscii';
@@ -102,8 +101,6 @@ export function App() {
         <ActivityHeatmap data={heatmap} loading={loadingHeatmap} />
 
         <MotionArchive />
-
-        <HighlightsList />
 
         <SystemsShowcase />
 

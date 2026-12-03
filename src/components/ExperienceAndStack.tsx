@@ -42,27 +42,23 @@ export function ExperienceAndStack() {
                 className="surface-card p-5 flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="inline-flex items-center gap-2 font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[var(--ink-primary)]">
-                      <span className="relative inline-block w-2 h-2 rounded-full bg-[var(--accent-cobalt-soft)] live-dot" />
-                      {card.status}
-                    </span>
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-base sm:text-[17px] font-semibold text-[var(--ink-primary)] leading-snug">
+                      {card.title}
+                    </h3>
                     {card.url && (
                       <a
                         href={card.url}
                         target="_blank"
                         rel="noreferrer"
                         aria-label={card.title}
-                        className="text-[var(--ink-muted)] hover:text-[var(--ink-primary)]"
+                        className="text-[var(--ink-muted)] hover:text-[var(--ink-primary)] shrink-0"
                       >
                         <ArrowUpRight className="w-4 h-4" />
                       </a>
                     )}
                   </div>
 
-                  <h3 className="text-base sm:text-[17px] font-semibold text-[var(--ink-primary)] leading-snug">
-                    {card.title}
-                  </h3>
                   <p className="mt-2 text-sm leading-[1.6] text-[var(--ink-muted)]">
                     {card.description}
                   </p>
@@ -77,7 +73,7 @@ export function ExperienceAndStack() {
           </div>
         </div>
 
-        {/* Technical Stack (2x2 clean grid without descriptions) */}
+        {/* Technical Stack */}
         <div>
           <div className="mb-6">
             <h2 className="eyebrow text-[var(--ink-primary)]">
@@ -89,33 +85,24 @@ export function ExperienceAndStack() {
             {STACK_QUADRANTS.map((q) => {
               const Icon = STACK_ICONS[q.iconKey];
               return (
-                <div
-                  key={q.category}
-                  className="surface-card p-5 flex flex-col justify-between"
-                >
-                  <div>
-                    <div className="flex items-center gap-2.5">
-                      <Icon className="w-4 h-4 text-[var(--accent-cobalt-soft)] shrink-0" />
-                      <h3 className="text-base font-semibold text-[var(--ink-primary)]">
-                        {q.category}
-                      </h3>
-                    </div>
-
-                    <div className="mt-4 flex flex-wrap gap-1.5">
-                      {q.items.map((tech) => (
-                        <span
-                          key={tech}
-                          className="px-2 py-0.5 rounded-[2px] border border-[var(--rule-hairline)] bg-[var(--bg-obsidian)]/60 font-mono-tech text-[11px] text-[var(--ink-text)]"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
+                <div key={q.category} className="surface-card p-5">
+                  <div className="flex items-center gap-2.5">
+                    <Icon className="w-4 h-4 text-[var(--accent-cobalt-soft)] shrink-0" />
+                    <h3 className="text-base font-semibold text-[var(--ink-primary)]">
+                      {q.category}
+                    </h3>
                   </div>
 
-                  <p className="mt-4 font-mono-tech text-[11px] text-[var(--ink-faint)]">
-                    {q.footerLabel}
-                  </p>
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {q.items.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-0.5 rounded-[2px] border border-[var(--rule-hairline)] bg-[var(--bg-obsidian)]/60 font-mono-tech text-[11px] text-[var(--ink-text)]"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               );
             })}
@@ -124,11 +111,8 @@ export function ExperienceAndStack() {
 
         {/* Hermes Dashed-Border FAQ Accordion */}
         <div>
-          <div className="flex items-baseline justify-between gap-4 mb-6">
+          <div className="mb-6">
             <h2 className="display-section">FAQs</h2>
-            <span className="eyebrow text-[var(--ink-muted)]">
-              ARCHITECTURE &amp; CONTACT
-            </span>
           </div>
 
           <div className="border-t border-dashed border-[var(--rule-edge)]">

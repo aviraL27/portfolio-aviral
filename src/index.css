@@ -254,3 +254,185 @@ button:focus-visible {
     animation: none;
   }
 }
+
+/* Hermes Precision Reticle Cursor (desktop fine pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+.hermes-cursor-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 1px;
+  background-color: var(--ink-cream);
+  transition: opacity 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.hermes-cursor-dot[data-variant="interactive"] {
+  background-color: var(--ink-primary);
+}
+
+.hermes-cursor-reticle {
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--accent-cobalt-soft);
+  border-radius: 3px;
+  background-color: transparent;
+  transition: width 180ms var(--ease), height 180ms var(--ease),
+    border-color 180ms var(--ease), background-color 180ms var(--ease),
+    opacity 150ms var(--ease);
+}
+
+.hermes-cursor-reticle[data-variant="interactive"] {
+  width: 34px;
+  height: 34px;
+  border-color: var(--accent-cobalt);
+  background-color: rgba(11, 36, 251, 0.14);
+}
+
+.hermes-cursor-reticle[data-variant="inspect"] {
+  width: 36px;
+  height: 36px;
+  border-color: var(--ink-cream);
+  background-color: rgba(232, 220, 196, 0.08);
+}
+
+.hermes-cursor-cross-h,
+.hermes-cursor-cross-v {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  background-color: var(--ink-cream);
+  opacity: 0;
+  transition: opacity 150ms var(--ease);
+}
+
+.hermes-cursor-cross-h {
+  width: 12px;
+  height: 1px;
+  transform: translate(-50%, -50%);
+}
+
+.hermes-cursor-cross-v {
+  width: 1px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+}
+
+.hermes-cursor-reticle[data-variant="inspect"] .hermes-cursor-cross-h,
+.hermes-cursor-reticle[data-variant="inspect"] .hermes-cursor-cross-v {
+  opacity: 0.9;
+}
+
+/* Hermes Precision Reticle Cursor (Desktop fine pointers only) */
+.hermes-cursor-layer {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+
+  .hermes-cursor-layer {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    pointer-events: none;
+  }
+
+  .hermes-cursor-dot {
+    position: fixed;
+    top: -2px;
+    left: -2px;
+    width: 4px;
+    height: 4px;
+    border-radius: 1px;
+    background-color: var(--ink-cream);
+    opacity: 0;
+    will-change: transform, opacity;
+    transition: opacity 150ms var(--ease), background-color 150ms var(--ease);
+  }
+
+  .hermes-cursor-dot[data-variant="interactive"] {
+    background-color: var(--ink-primary);
+  }
+
+  .hermes-cursor-reticle {
+    position: fixed;
+    top: -12px;
+    left: -12px;
+    width: 24px;
+    height: 24px;
+    border: 1px solid var(--accent-cobalt-soft);
+    border-radius: 3px;
+    opacity: 0;
+    will-change: transform, width, height, opacity;
+    transition:
+      width 160ms var(--ease),
+      height 160ms var(--ease),
+      top 160ms var(--ease),
+      left 160ms var(--ease),
+      border-color 160ms var(--ease),
+      background-color 160ms var(--ease),
+      opacity 150ms var(--ease);
+  }
+
+  .hermes-cursor-reticle[data-variant="interactive"] {
+    top: -17px;
+    left: -17px;
+    width: 34px;
+    height: 34px;
+    border-color: var(--accent-cobalt);
+    background-color: rgba(11, 36, 251, 0.14);
+  }
+
+  .hermes-cursor-reticle[data-variant="inspect"] {
+    top: -18px;
+    left: -18px;
+    width: 36px;
+    height: 36px;
+    border-color: var(--ink-cream);
+    background-color: rgba(232, 220, 196, 0.06);
+  }
+
+  .hermes-cursor-crosshair {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 140ms var(--ease);
+  }
+
+  .hermes-cursor-reticle[data-variant="inspect"] .hermes-cursor-crosshair {
+    opacity: 1;
+  }
+
+  .hermes-cursor-crosshair::before,
+  .hermes-cursor-crosshair::after {
+    content: "";
+    position: absolute;
+    background-color: var(--ink-cream);
+    opacity: 0.75;
+  }
+
+  .hermes-cursor-crosshair::before {
+    top: 50%;
+    left: 6px;
+    right: 6px;
+    height: 1px;
+    transform: translateY(-0.5px);
+  }
+
+  .hermes-cursor-crosshair::after {
+    left: 50%;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    transform: translateX(-0.5px);
+  }
+}

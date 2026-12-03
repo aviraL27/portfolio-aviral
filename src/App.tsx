@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import Lenis from 'lenis';
 import type { HeatmapPayload } from '../api/github-heatmap';
 import { ActivityHeatmap } from './components/ActivityHeatmap';
+import { CustomCursor } from './components/CustomCursor';
 import { ExperienceAndStack } from './components/ExperienceAndStack';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
@@ -50,7 +51,9 @@ export function App() {
   useEffect(() => {
     let active = true;
     fetch('/api/github-heatmap')
-      .then((res) => (res.ok ? res.json() : Promise.reject(new Error('HTTP ' + res.status))))
+      .then((res) =>
+        res.ok ? res.json() : Promise.reject(new Error('HTTP ' + res.status))
+      )
       .then((json: HeatmapPayload) => {
         if (active) setHeatmap(json);
       })
@@ -77,6 +80,8 @@ export function App() {
 
   return (
     <div className="relative min-h-screen flex flex-col">
+      <CustomCursor />
+
       {/* Hermes Cobalt Perimeter Viewport Frame */}
       <div className="cobalt-frame-top" aria-hidden="true" />
       <div className="cobalt-frame-bottom" aria-hidden="true" />

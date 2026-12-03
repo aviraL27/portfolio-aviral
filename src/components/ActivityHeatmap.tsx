@@ -104,7 +104,7 @@ export function ActivityHeatmap({ data, loading }: ActivityHeatmapProps) {
           <div>
             <h2 className="eyebrow text-[var(--ink-primary)]">ACTIVITY</h2>
             <p className="mt-2 text-sm sm:text-[15px] text-[var(--ink-muted)]">
-              GitHub contributions over the last year for{' '}
+              Days I wrote and shipped code over the past year on{' '}
               <a
                 href={PROFILE.githubUrl}
                 target="_blank"

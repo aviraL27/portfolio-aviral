@@ -5,7 +5,7 @@ import { LazyVideo } from './LazyVideo';
 
 export function Hero() {
   const [activeTabId, setActiveTabId] =
-    useState<(typeof TERMINAL_TABS)[number]['id']>('cli');
+    useState<(typeof TERMINAL_TABS)[number]['id']>('mail');
   const [copied, setCopied] = useState(false);
 
   const activeTab =
@@ -33,6 +33,7 @@ export function Hero() {
             <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-[var(--radius-sm)] overflow-hidden border border-[var(--accent-cobalt)]/60 bg-[#050712]">
               <LazyVideo
                 src={HERO_FIGURE_VIDEO}
+                poster="/media/crimson-mask-poster.jpg"
                 title="Crimson halftone motion figure"
                 eager
                 className="w-full h-full object-cover"
@@ -50,13 +51,13 @@ export function Hero() {
           </div>
 
           <p className="max-w-[46ch] text-base sm:text-[1.0625rem] leading-[1.65] text-[var(--ink-text)]">
-            I build fault-tolerant AI infrastructure, backend &amp; database
-            systems, and software engineering products. Computer Science
-            undergrad at{' '}
+            I build fast, reliable web apps and AI tools used by real teams —
+            from live dashboards handling 100,000+ actions to secure digital
+            document systems. Computer Science student at{' '}
             <span className="text-[var(--ink-primary)] font-medium">
               IIIT Nagpur
             </span>{' '}
-            and Head of Technical Operations at{' '}
+            and Head of Tech Ops at{' '}
             <span className="text-[var(--ink-primary)] font-medium">Elevate</span>.
           </p>
 
@@ -64,7 +65,7 @@ export function Hero() {
           <div className="mt-8 w-full max-w-[520px]">
             <div className="flex items-center gap-2 eyebrow mb-2.5">
               <Terminal className="w-3.5 h-3.5 text-[var(--accent-cobalt-soft)]" />
-              <span>INSPECT VIA TERMINAL</span>
+              <span>QUICK CONNECT</span>
             </div>
 
             <div className="rounded-[var(--radius-sm)] overflow-hidden border border-[var(--accent-cobalt)]/70 bg-[#08104B]">

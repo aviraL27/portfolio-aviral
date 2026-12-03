@@ -5,6 +5,7 @@ interface LazyVideoProps {
   className?: string;
   title?: string;
   eager?: boolean;
+  poster?: string;
 }
 
 export function LazyVideo({
@@ -12,6 +13,7 @@ export function LazyVideo({
   className = '',
   title,
   eager = false,
+  poster,
 }: LazyVideoProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -53,6 +55,7 @@ export function LazyVideo({
     <video
       ref={videoRef}
       src={src}
+      poster={poster}
       title={title}
       autoPlay={eager}
       muted

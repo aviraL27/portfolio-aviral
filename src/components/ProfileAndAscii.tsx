@@ -179,7 +179,10 @@ export function ProfileAndAscii({
         <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 md:gap-10 items-start">
           {/* Interactive ASCII Texture Portrait */}
           <div className="w-full max-w-[260px] mx-auto md:mx-0">
-            <div className="relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[#070A18] aspect-square">
+            <div
+              data-cursor="inspect"
+              className="relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[#070A18] aspect-square"
+            >
               {mode === 'original' ? (
                 <img
                   src="/media/my-pic.jpg"

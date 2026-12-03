@@ -51,13 +51,13 @@ export function Hero() {
           </div>
 
           <p className="max-w-[46ch] text-base sm:text-[1.0625rem] leading-[1.65] text-[var(--ink-text)]">
-            I build fast, reliable web apps and AI tools used by real teams —
-            from live dashboards handling 100,000+ actions to secure digital
-            document systems. Computer Science student at{' '}
+            I build fault-tolerant AI infrastructure, backend &amp; database
+            systems, and software engineering products. Computer Science
+            undergrad at{' '}
             <span className="text-[var(--ink-primary)] font-medium">
               IIIT Nagpur
             </span>{' '}
-            and Head of Tech Ops at{' '}
+            and Head of Technical Operations at{' '}
             <span className="text-[var(--ink-primary)] font-medium">Elevate</span>.
           </p>
 

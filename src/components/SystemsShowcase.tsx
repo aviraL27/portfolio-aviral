@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Code2, ExternalLink } from 'lucide-react';
+import { ArrowUpRight, ExternalLink } from 'lucide-react';
 import { SYSTEMS } from '../data/portfolio';
 import { LazyVideo } from './LazyVideo';
 
@@ -67,9 +67,35 @@ export function SystemsShowcase() {
                 className="group flex flex-col justify-between surface-card p-5 sm:p-6"
               >
                 <div>
-                  <h3 className="font-display text-3xl sm:text-[2.15rem] font-medium leading-[1.05] text-[var(--ink-primary)]">
-                    {sys.name}
-                  </h3>
+                  <div className="flex items-start justify-between gap-3">
+                    <h3 className="font-display text-3xl sm:text-[2.15rem] font-medium leading-[1.05] text-[var(--ink-primary)]">
+                      {sys.name}
+                    </h3>
+                    <div className="flex items-center gap-2 shrink-0">
+                      {sys.liveUrl && (
+                        <a
+                          href={sys.liveUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          title={`Open ${sys.name} live app`}
+                          aria-label={`${sys.name} live app`}
+                          className="h-8 w-8 inline-flex items-center justify-center rounded-[var(--radius-sm)] border border-[var(--rule-hairline)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:border-[var(--accent-cobalt-soft)] transition-colors"
+                        >
+                          <ExternalLink className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      <a
+                        href={sys.repoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        title={`Open ${sys.name} source code`}
+                        aria-label={`${sys.name} source repository`}
+                        className="h-8 w-8 inline-flex items-center justify-center rounded-[var(--radius-sm)] border border-[var(--rule-hairline)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:border-[var(--accent-cobalt-soft)] transition-colors"
+                      >
+                        <ArrowUpRight className="w-4 h-4" />
+                      </a>
+                    </div>
+                  </div>
 
                   <p className="mt-2.5 text-sm leading-[1.6] text-[var(--ink-text)]">
                     {copy}
@@ -91,31 +117,6 @@ export function SystemsShowcase() {
                       {sys.stack.slice(0, 4).join(' · ')}
                     </p>
                   )}
-
-                  {/* Explicit Action Links (Readable by anyone) */}
-                  <div className="mt-4 pt-3 border-t border-[var(--rule-hairline)] flex flex-wrap items-center gap-2.5">
-                    {sys.liveUrl && (
-                      <a
-                        href={sys.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="min-h-[34px] px-3 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] bg-[var(--ink-primary)] text-[var(--bg-obsidian)] font-mono-tech text-[11px] font-semibold tracking-[0.08em] uppercase hover:opacity-90 transition-opacity"
-                      >
-                        Live App
-                        <ExternalLink className="w-3 h-3" />
-                      </a>
-                    )}
-                    <a
-                      href={sys.repoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="min-h-[34px] px-3 inline-flex items-center gap-1.5 rounded-[var(--radius-sm)] border border-[var(--rule-edge)] bg-[var(--bg-obsidian)]/60 text-[var(--ink-primary)] font-mono-tech text-[11px] tracking-[0.08em] uppercase hover:border-[var(--accent-cobalt-soft)] transition-colors"
-                    >
-                      <Code2 className="w-3.5 h-3.5 text-[var(--accent-cobalt-soft)]" />
-                      Source
-                      <ArrowUpRight className="w-3 h-3" />
-                    </a>
-                  </div>
                 </div>
 
                 {/* Clean Visual Viewport (Supports real screenshots later + current videos) */}

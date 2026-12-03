@@ -1,13 +1,9 @@
 import { useState } from 'react';
-import { ArrowDown, ArrowUpRight, Check, Copy, Terminal } from 'lucide-react';
+import { Check, Copy, Terminal } from 'lucide-react';
 import { HERO_FIGURE_VIDEO, PROFILE, TERMINAL_TABS } from '../data/portfolio';
 import { LazyVideo } from './LazyVideo';
 
-interface HeroProps {
-  onExploreSystems: () => void;
-}
-
-export function Hero({ onExploreSystems }: HeroProps) {
+export function Hero() {
   const [activeTabId, setActiveTabId] =
     useState<(typeof TERMINAL_TABS)[number]['id']>('cli');
   const [copied, setCopied] = useState(false);
@@ -64,30 +60,8 @@ export function Hero({ onExploreSystems }: HeroProps) {
             <span className="text-[var(--ink-primary)] font-medium">Elevate</span>.
           </p>
 
-          {/* Primary Action Row */}
-          <div className="mt-8 flex flex-wrap items-center gap-3 w-full sm:w-auto">
-            <button
-              type="button"
-              onClick={onExploreSystems}
-              className="min-h-[44px] px-5 inline-flex items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--ink-primary)] text-[var(--bg-obsidian)] font-mono-tech text-xs font-semibold tracking-[0.12em] uppercase hover:opacity-90 transition-opacity cursor-pointer"
-            >
-              EXPLORE SYSTEMS
-              <ArrowDown className="w-3.5 h-3.5" />
-            </button>
-
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="min-h-[44px] px-5 inline-flex items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--bg-elevated)] border border-[var(--rule-edge)] text-[var(--ink-primary)] font-mono-tech text-xs font-medium tracking-[0.12em] uppercase hover:border-[var(--accent-cobalt-soft)] transition-colors"
-            >
-              GITHUB / AVIRAL27
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </a>
-          </div>
-
           {/* Hermes Terminal Connect Box */}
-          <div className="mt-10 w-full max-w-[520px]">
+          <div className="mt-8 w-full max-w-[520px]">
             <div className="flex items-center gap-2 eyebrow mb-2.5">
               <Terminal className="w-3.5 h-3.5 text-[var(--accent-cobalt-soft)]" />
               <span>INSPECT VIA TERMINAL</span>

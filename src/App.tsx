@@ -91,7 +91,7 @@ export function App() {
       />
 
       <main className="flex-1">
-        <Hero onExploreSystems={() => scrollToSection('systems')} />
+        <Hero />
 
         <ProfileAndAscii
           followers={heatmap?.followers ?? 12}

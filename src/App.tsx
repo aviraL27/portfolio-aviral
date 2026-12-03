@@ -101,13 +101,13 @@ export function App() {
 
         <ActivityHeatmap data={heatmap} loading={loadingHeatmap} />
 
+        <MotionArchive />
+
         <HighlightsList />
 
         <SystemsShowcase />
 
         <ExperienceAndStack />
-
-        <MotionArchive />
       </main>
 
       <Footer onScrollTo={scrollToSection} />

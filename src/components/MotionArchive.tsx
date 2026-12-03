@@ -5,7 +5,7 @@ export function MotionArchive() {
   return (
     <section
       id="archive"
-      className="section-band bg-[var(--bg-surface)]/45 border-b border-[var(--rule-hairline)]"
+      className="py-12 sm:py-16 border-b border-[var(--rule-hairline)]"
     >
       <div className="editorial-container">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">

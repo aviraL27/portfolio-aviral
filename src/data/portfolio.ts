@@ -32,13 +32,6 @@ export interface FaqItem {
   answer: string;
 }
 
-export interface GalleryClip {
-  id: string;
-  src: string;
-  alt: string;
-  aspect: 'square' | 'portrait';
-}
-
 export const PROFILE = {
   handlePrimary: 'apocalypse',
   handleSecondary: 'aviral',
@@ -230,20 +223,5 @@ export const FAQS: FaqItem[] = [
     question: 'Are you open to internships or collaborations?',
     answer:
       'Yes. I am studying Computer Science at IIIT Nagpur and actively open to software engineering internships, product builds, and collaborations.',
-  },
-];
-
-export const GALLERY_CLIPS: GalleryClip[] = [
-  {
-    id: 'clip-hound',
-    src: '/media/hound-editorial.mp4',
-    alt: 'Editorial greyhound engraving loop',
-    aspect: 'portrait',
-  },
-  {
-    id: 'clip-castle',
-    src: '/media/nocturne-castle.mp4',
-    alt: 'Nocturne stained-glass mosaic loop',
-    aspect: 'square',
   },
 ];

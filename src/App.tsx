@@ -6,7 +6,6 @@ import { CustomCursor } from './components/CustomCursor';
 import { ExperienceAndStack } from './components/ExperienceAndStack';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
-import { MotionArchive } from './components/MotionArchive';
 import { Navbar } from './components/Navbar';
 import { ProfileAndAscii } from './components/ProfileAndAscii';
 import { SystemsShowcase } from './components/SystemsShowcase';
@@ -108,8 +107,6 @@ export function App() {
         <SystemsShowcase />
 
         <ExperienceAndStack />
-
-        <MotionArchive />
       </main>
 
       <Footer onScrollTo={scrollToSection} />

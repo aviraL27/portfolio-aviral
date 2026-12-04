@@ -3,7 +3,7 @@
 ## 1. Architecture Overview
 - **Frontend**: React 19 + TypeScript + Vite 6 + Tailwind CSS v4 (`dist/`).
 - **Serverless API**: `api/github-heatmap.ts` queries GitHub GraphQL (`contributionsCollection`) for `aviraL27` and caches responses at the edge (`s-maxage=3600, stale-while-revalidate=86400`).
-- **Media Assets**: Optimized web assets live in `public/media/` (`landing.webp`, `my-pic.jpg`, and 9 compressed fast-start `.mp4` loops totaling ~10.9 MB). Raw unoptimized root originals and `.env` are excluded via `.gitignore`.
+- **Media Assets**: Optimized web assets live in `public/media/` (`landing.webp`, `my-pic.jpg`, and 7 compressed fast-start `.mp4` loops totaling ~5.8 MB). Raw unoptimized root originals and `.env` are excluded via `.gitignore`.
 
 ---
 

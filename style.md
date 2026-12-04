@@ -61,4 +61,4 @@
 - **Smooth Scroll**: **Lenis** (`lerp: 0.085`, `smoothWheel: true`, `syncTouch: false` so mobile touch scrolling stays native and responsive). Disabled automatically when `prefers-reduced-motion: reduce` is active.
 - **Identity Hashing (`HashScrambleText`)**: Cycles between `apocalypse` and `aviral` using progressive left-to-right glyph resolution (`0123456789abcdef#$%&*_<>/[]`) inside a fixed `10ch` width slot to guarantee zero horizontal layout shift.
 - **ASCII Portrait Canvas (`ProfileAndAscii`)**: Samples `/media/my-pic.jpg` luminance onto an offscreen canvas (` .:-=+*#%@` character ramp) and renders Cobalt + Cream glyphs with pointer/touch ripple illumination and `ASCII` / `HALFTONE` / `ORIGINAL` modes.
-- **Viewport Video Budget (`LazyVideo`)**: All 9 `.mp4` loops use `IntersectionObserver` (`threshold: 0.15`) to play only when visible and `preload="metadata"` to minimize mobile cellular bandwidth.
+- **Viewport Video Budget (`LazyVideo`)**: All 7 `.mp4` loops use `IntersectionObserver` (`threshold: 0.15`) to play only when visible and `preload="metadata"` to minimize mobile cellular bandwidth.

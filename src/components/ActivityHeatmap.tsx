@@ -1,6 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { ContributionDay, HeatmapPayload } from '../../api/github-heatmap';
 import { PROFILE } from '../data/portfolio';
+import { useInView } from '../hooks/useInView';
 
 interface ActivityHeatmapProps {
   data: HeatmapPayload | null;
@@ -42,6 +43,7 @@ export function ActivityHeatmap({ data, loading }: ActivityHeatmapProps) {
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const [hovered, setHovered] = useState<ContributionDay | null>(null);
   const [isLight, setIsLight] = useState(false);
+  const { ref: sectionRef, inView } = useInView<HTMLElement>({ threshold: 0.12 });
 
   useEffect(() => {
     const checkTheme = () => {
@@ -97,10 +99,14 @@ export function ActivityHeatmap({ data, loading }: ActivityHeatmapProps) {
   return (
     <section
       id="activity"
+      ref={sectionRef}
       className="section-band border-b border-[var(--rule-hairline)]"
     >
       <div className="editorial-container">
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
+        <div
+          data-visible={inView}
+          className="reveal-up flex flex-wrap items-baseline justify-between gap-4"
+        >
           <div>
             <h2 className="eyebrow text-[var(--ink-primary)]">ACTIVITY</h2>
             <p className="mt-2 text-sm sm:text-[15px] text-[var(--ink-muted)]">
@@ -127,7 +133,11 @@ export function ActivityHeatmap({ data, loading }: ActivityHeatmapProps) {
         </div>
 
         {/* Heatmap Container */}
-        <div className="mt-6 surface-card p-4 sm:p-5">
+        <div
+          data-visible={inView}
+          style={{ '--reveal-delay': '110ms' } as CSSProperties}
+          className="reveal-up mt-6 surface-card p-4 sm:p-5"
+        >
           {loading && !data ? (
             <div className="h-[138px] flex items-center justify-center font-mono-tech text-xs text-[var(--ink-muted)]">
               Querying GitHub contribution graph…

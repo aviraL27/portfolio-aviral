@@ -1,14 +1,13 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import {
-  ArrowUpRight,
-  Calendar,
   Code2,
   Cpu,
   Database,
   Layers,
   Plus,
 } from 'lucide-react';
-import { ARENA_CARDS, FAQS, STACK_QUADRANTS } from '../data/portfolio';
+import { FAQS, STACK_QUADRANTS } from '../data/portfolio';
+import { useInView } from '../hooks/useInView';
 
 const STACK_ICONS = {
   languages: Code2,
@@ -19,6 +18,12 @@ const STACK_ICONS = {
 
 export function ExperienceAndStack() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const { ref: stackRef, inView: stackInView } = useInView<HTMLDivElement>({
+    threshold: 0.12,
+  });
+  const { ref: faqRef, inView: faqInView } = useInView<HTMLDivElement>({
+    threshold: 0.12,
+  });
 
   return (
     <section
@@ -26,66 +31,27 @@ export function ExperienceAndStack() {
       className="section-band border-b border-[var(--rule-hairline)]"
     >
       <div className="editorial-container space-y-16 sm:space-y-20">
-        {/* Experience & Competitive Arena */}
-        <div>
-          <h2 className="eyebrow text-[var(--ink-primary)]">
-            EXPERIENCE &amp; COMPETITIVE ARENA
-          </h2>
-          <p className="mt-2 text-sm sm:text-[15px] text-[var(--ink-muted)]">
-            Leadership roles, algorithmic problem-solving, and hackathon builds.
-          </p>
-
-          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-            {ARENA_CARDS.map((card) => (
-              <div
-                key={card.title}
-                className="surface-card p-5 flex flex-col justify-between"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-2">
-                    <h3 className="text-base sm:text-[17px] font-semibold text-[var(--ink-primary)] leading-snug">
-                      {card.title}
-                    </h3>
-                    {card.url && (
-                      <a
-                        href={card.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={card.title}
-                        className="text-[var(--ink-muted)] hover:text-[var(--ink-primary)] shrink-0"
-                      >
-                        <ArrowUpRight className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
-
-                  <p className="mt-2 text-sm leading-[1.6] text-[var(--ink-muted)]">
-                    {card.description}
-                  </p>
-                </div>
-
-                <div className="mt-5 pt-3 border-t border-[var(--rule-hairline)] flex items-center gap-2 font-mono-tech text-[11px] text-[var(--ink-muted)]">
-                  <Calendar className="w-3.5 h-3.5 shrink-0" />
-                  <span>{card.meta}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
         {/* Technical Stack */}
-        <div>
-          <div className="mb-6">
+        <div ref={stackRef}>
+          <div
+            data-visible={stackInView}
+            className="reveal-up mb-6"
+          >
             <h2 className="eyebrow text-[var(--ink-primary)]">
               TECHNICAL STACK
             </h2>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {STACK_QUADRANTS.map((q) => {
+            {STACK_QUADRANTS.map((q, idx) => {
               const Icon = STACK_ICONS[q.iconKey];
               return (
-                <div key={q.category} className="surface-card p-5">
+                <div
+                  key={q.category}
+                  data-visible={stackInView}
+                  style={{ '--reveal-delay': `${idx * 75}ms` } as CSSProperties}
+                  className="reveal-up surface-card p-5"
+                >
                   <div className="flex items-center gap-2.5">
                     <Icon className="w-4 h-4 text-[var(--accent-cobalt-soft)] shrink-0" />
                     <h3 className="text-base font-semibold text-[var(--ink-primary)]">
@@ -110,7 +76,11 @@ export function ExperienceAndStack() {
         </div>
 
         {/* Hermes Dashed-Border FAQ Accordion */}
-        <div>
+        <div
+          ref={faqRef}
+          data-visible={faqInView}
+          className="reveal-up"
+        >
           <div className="mb-6">
             <h2 className="display-section">FAQs</h2>
           </div>
@@ -138,11 +108,13 @@ export function ExperienceAndStack() {
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <p className="pb-5 pr-8 text-sm sm:text-[15px] leading-[1.65] text-[var(--ink-text)] max-w-[64ch]">
-                      {faq.answer}
-                    </p>
-                  )}
+                  <div className="faq-panel" data-open={isOpen}>
+                    <div className="faq-panel-inner">
+                      <p className="pb-5 pr-8 text-sm sm:text-[15px] leading-[1.65] text-[var(--ink-text)] max-w-[64ch]">
+                        {faq.answer}
+                      </p>
+                    </div>
+                  </div>
                 </div>
               );
             })}

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Menu, Moon, Sun, X } from 'lucide-react';
 import { HashScrambleText } from './HashScrambleText';
 import { PROFILE } from '../data/portfolio';
@@ -22,14 +22,34 @@ const NAV_RIGHT = [
 export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
   const [pinned, setPinned] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const progressRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const onScroll = () => {
-      setPinned(window.scrollY > 64);
+    let rafId = 0;
+    const updateScroll = () => {
+      rafId = 0;
+      const y = window.scrollY;
+      setPinned(y > 64);
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+      if (progressRef.current) {
+        progressRef.current.style.transform = `scaleX(${progress})`;
+      }
     };
-    onScroll();
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = requestAnimationFrame(updateScroll);
+      }
+    };
+
+    updateScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   const handleNav = (id: string) => {
@@ -191,6 +211,17 @@ export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
           </div>
         </div>
       )}
+      {/* Scroll Progress Hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden"
+      >
+        <div
+          ref={progressRef}
+          className="h-full w-full origin-left bg-[var(--accent-cobalt-soft)] opacity-80"
+          style={{ transform: 'scaleX(0)' }}
+        />
+      </div>
     </header>
   );
 }

@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { Github, Linkedin, Mail, MessageSquare, Terminal } from 'lucide-react';
+import { Github, Linkedin, Mail, MessageSquare } from 'lucide-react';
 import { HashScrambleText } from './HashScrambleText';
 import { PROFILE } from '../data/portfolio';
+import { useInView } from '../hooks/useInView';
 
 interface ProfileAndAsciiProps {
   followers: number;
@@ -17,6 +18,7 @@ export function ProfileAndAscii({
   publicRepos,
 }: ProfileAndAsciiProps) {
   const [mode, setMode] = useState<RenderMode>('ascii');
+  const { ref: sectionRef, inView } = useInView<HTMLElement>({ threshold: 0.12 });
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
@@ -173,12 +175,16 @@ export function ProfileAndAscii({
   return (
     <section
       id="about"
+      ref={sectionRef}
       className="section-band border-b border-[var(--rule-hairline)]"
     >
       <div className="editorial-container">
         <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 md:gap-10 items-start">
           {/* Interactive ASCII Texture Portrait */}
-          <div className="w-full max-w-[260px] mx-auto md:mx-0">
+          <div
+            className="w-full max-w-[260px] mx-auto md:mx-0 reveal-up"
+            data-visible={inView}
+          >
             <div
               data-cursor="inspect"
               className="relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[#070A18] aspect-square"
@@ -224,8 +230,12 @@ export function ProfileAndAscii({
             </div>
           </div>
 
-          {/* piyushgarg.dev Profile Identity & Stats */}
-          <div>
+          {/* Personal Identity & GitHub Stats */}
+          <div
+            className="reveal-up"
+            data-visible={inView}
+            style={{ '--reveal-delay': '110ms' } as React.CSSProperties}
+          >
             <div className="flex flex-wrap items-center gap-3 mb-2">
               <span className="eyebrow text-[var(--accent-cobalt-soft)]">
                 01 // IDENTITY
@@ -286,12 +296,8 @@ export function ProfileAndAscii({
               </a>
             </div>
 
-            {/* Two Monospace Stat Lines (piyushgarg.dev layout) */}
-            <div className="mt-5 pt-4 border-t border-[var(--rule-hairline)] space-y-1.5 font-mono-tech text-xs text-[var(--ink-muted)]">
-              <div className="flex items-center gap-2">
-                <Terminal className="w-3.5 h-3.5 text-[var(--accent-cobalt-soft)] shrink-0" />
-                <span>{PROFILE.stats[0]}</span>
-              </div>
+            {/* GitHub Stat Line */}
+            <div className="mt-5 pt-4 border-t border-[var(--rule-hairline)] font-mono-tech text-xs text-[var(--ink-muted)]">
               <div className="flex items-center gap-2">
                 <Github className="w-3.5 h-3.5 text-[var(--accent-cobalt-soft)] shrink-0" />
                 <span>

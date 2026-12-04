@@ -58,8 +58,8 @@ export function CustomCursor() {
       rafId = 0;
       const wrap = spriteRef.current;
       if (!wrap) return;
-      const offsetX = isPointer ? -6 : -3;
-      const offsetY = -2;
+      const offsetX = isPointer ? -4 : -2;
+      const offsetY = -1;
       const scale = pressed ? 0.88 : 1;
       wrap.style.transform = `translate3d(${mouseX + offsetX}px, ${mouseY + offsetY}px, 0) scale(${scale})`;
     };
@@ -117,14 +117,14 @@ export function CustomCursor() {
       <div
         ref={spriteRef}
         style={{ opacity: 0 }}
-        className="custom-cursor-sprite fixed top-0 left-0 w-[30px] h-[30px] origin-top-left will-change-transform select-none"
+        className="custom-cursor-sprite fixed top-0 left-0 w-[22px] h-[22px] origin-top-left will-change-transform select-none"
       >
         <img
           ref={arrowRef}
           src="/media/cursor-arrow.png"
           alt=""
           draggable={false}
-          className="absolute inset-0 w-[28px] h-[28px] object-contain transition-opacity duration-75"
+          className="absolute inset-0 w-[20px] h-[20px] object-contain transition-opacity duration-75"
         />
         <img
           ref={pointerRef}
@@ -132,7 +132,7 @@ export function CustomCursor() {
           alt=""
           draggable={false}
           style={{ opacity: 0 }}
-          className="absolute inset-0 w-[30px] h-[30px] object-contain transition-opacity duration-75"
+          className="absolute inset-0 w-[22px] h-[22px] object-contain transition-opacity duration-75"
         />
       </div>
     </div>

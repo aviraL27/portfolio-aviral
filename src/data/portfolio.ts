@@ -37,7 +37,7 @@ export const PROFILE = {
   githubUrl: 'https://github.com/aviraL27',
   linkedinUrl: 'https://www.linkedin.com/in/aviral-joshi-a98a67373/',
   discordUrl: 'https://discord.com/users/460646619805646849',
-  portfolioUrl: 'https://portfolio-aviral-dfix.vercel.app',
+  portfolioUrl: 'https://www.aviraljoshi.me',
   resumeUrl: '/Aviral_Joshi_Resume.pdf',
 };
 

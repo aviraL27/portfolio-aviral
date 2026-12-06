@@ -81,11 +81,6 @@ export function App() {
     <div className="relative min-h-screen flex flex-col">
       <CustomCursor />
 
-      {/* Hermes Cobalt Perimeter Viewport Frame */}
-      <div className="cobalt-frame-top" aria-hidden="true" />
-      <div className="cobalt-frame-bottom" aria-hidden="true" />
-      <div className="cobalt-frame-left" aria-hidden="true" />
-      <div className="cobalt-frame-right" aria-hidden="true" />
       <div className="paper-grain" aria-hidden="true" />
 
       <Navbar

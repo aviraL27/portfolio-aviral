@@ -59,7 +59,7 @@ export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
 
   return (
     <header
-      className={`sticky top-[var(--frame-size)] z-50 transition-all duration-300 ${
+      className={`sticky top-0 z-50 transition-all duration-300 ${
         pinned
           ? 'bg-[var(--bg-obsidian)]/88 backdrop-blur-md border-b border-[var(--rule-hairline)]'
           : 'bg-transparent border-b border-transparent'

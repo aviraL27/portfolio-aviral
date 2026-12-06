@@ -21,7 +21,6 @@
 
   --rule-hairline: rgba(200, 204, 216, 0.11);
   --rule-edge: rgba(200, 204, 216, 0.24);
-  --frame-size: 6px;
 
   /* Impeccable Typography & Spacing Scale */
   --font-display: "Alumni Sans", "Oswald", sans-serif;
@@ -58,12 +57,6 @@ html[data-theme="light"] {
   --rule-edge: rgba(13, 16, 33, 0.24);
 }
 
-@media (max-width: 640px) {
-  :root {
-    --frame-size: 4px;
-  }
-}
-
 * {
   box-sizing: border-box;
 }
@@ -84,46 +77,6 @@ body {
   background-color: var(--bg-obsidian);
   color: var(--ink-text);
   overflow-x: clip;
-  padding: var(--frame-size);
-}
-
-/* Fixed Cobalt Perimeter Frame (Hermes Agent signature) */
-.cobalt-frame-top,
-.cobalt-frame-bottom,
-.cobalt-frame-left,
-.cobalt-frame-right {
-  position: fixed;
-  background-color: var(--accent-cobalt);
-  z-index: 60;
-  pointer-events: none;
-}
-
-.cobalt-frame-top {
-  top: 0;
-  left: 0;
-  right: 0;
-  height: var(--frame-size);
-}
-
-.cobalt-frame-bottom {
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: var(--frame-size);
-}
-
-.cobalt-frame-left {
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: var(--frame-size);
-}
-
-.cobalt-frame-right {
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: var(--frame-size);
 }
 
 /* Subtle Printmaking Surface Grain */

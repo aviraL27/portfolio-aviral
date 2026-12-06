@@ -103,7 +103,7 @@ export function HashScrambleText({
           className={`inline-block h-1.5 w-1.5 rounded-full transition-colors duration-200 ${
             scrambling
               ? 'bg-[var(--ink-cream)]'
-              : 'bg-[var(--accent-cobalt-soft)]'
+              : 'bg-[var(--accent-soft)]'
           }`}
         />
       )}

@@ -24,19 +24,19 @@ const MONTH_NAMES = [
 ];
 
 const LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: 'bg-[#141830] border border-white/[0.04]',
-  1: 'bg-[#17286E]',
-  2: 'bg-[#183BC8]',
-  3: 'bg-[#0B24FB]',
+  0: 'bg-[#16161B] border border-white/[0.04]',
+  1: 'bg-[#333230]',
+  2: 'bg-[#6B665D]',
+  3: 'bg-[#B3A996]',
   4: 'bg-[#E8DCC4]',
 };
 
 const LIGHT_LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
   0: 'bg-[#E5E2D8]',
-  1: 'bg-[#B4C0FA]',
-  2: 'bg-[#6F84FF]',
-  3: 'bg-[#2944FA]',
-  4: 'bg-[#0B24FB]',
+  1: 'bg-[#C4C0B6]',
+  2: 'bg-[#8E8A80]',
+  3: 'bg-[#4A4843]',
+  4: 'bg-[#111114]',
 };
 
 export function ActivityHeatmap({ data, loading }: ActivityHeatmapProps) {
@@ -115,7 +115,7 @@ export function ActivityHeatmap({ data, loading }: ActivityHeatmapProps) {
                 href={PROFILE.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="font-mono-tech text-[var(--ink-primary)] underline decoration-[var(--rule-edge)] underline-offset-4 hover:decoration-[var(--accent-cobalt-soft)]"
+                className="font-mono-tech text-[var(--ink-primary)] underline decoration-[var(--rule-edge)] underline-offset-4 hover:decoration-[var(--accent-soft)]"
               >
                 @{PROFILE.githubUsername}
               </a>

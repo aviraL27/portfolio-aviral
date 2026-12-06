@@ -8,7 +8,7 @@ interface FooterProps {
 
 export function Footer({ onScrollTo }: FooterProps) {
   return (
-    <footer className="relative isolate overflow-hidden bg-[var(--accent-cobalt)] text-white pt-16 sm:pt-24 pb-12">
+    <footer className="relative isolate overflow-hidden bg-[var(--footer-bg)] text-white pt-16 sm:pt-24 pb-12">
       {/* Translucent Halftone / Engraving Backdrop derived from landing.webp */}
       <div
         aria-hidden="true"
@@ -19,7 +19,7 @@ export function Footer({ onScrollTo }: FooterProps) {
           alt=""
           className="w-full h-full object-cover object-center grayscale contrast-125"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0B24FB]/35 via-[#0B24FB]/70 to-[#0B24FB]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#101014]/45 via-[#101014]/82 to-[#101014]" />
       </div>
 
       {/* Massive Low-Opacity Watermark */}
@@ -27,7 +27,7 @@ export function Footer({ onScrollTo }: FooterProps) {
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-x-0 top-14 sm:top-10 flex justify-center overflow-hidden"
       >
-        <span className="font-display font-bold uppercase leading-none text-white/[0.11] text-[22vw] sm:text-[18vw] whitespace-nowrap tracking-tight">
+        <span className="font-display font-bold uppercase leading-none text-white/[0.07] text-[22vw] sm:text-[18vw] whitespace-nowrap tracking-tight">
           APOCALYPSE
         </span>
       </div>

@@ -67,7 +67,7 @@ export function ProfileAndAscii({
 
       ctx.save();
       ctx.scale(dpr, dpr);
-      ctx.fillStyle = '#070A18';
+      ctx.fillStyle = '#09090C';
       ctx.fillRect(0, 0, cssW, cssH);
 
       const cell = cssW < 300 ? 7 : 8;
@@ -128,15 +128,15 @@ export function ProfileAndAscii({
             );
             const ch = ASCII_RAMP[charIdx];
             if (boost > 0.14 || lum > 0.68) {
-              ctx.fillStyle = `rgba(232, 220, 196, ${0.65 + lum * 0.35})`;
+              ctx.fillStyle = `rgba(232, 220, 196, ${0.72 + lum * 0.28})`;
             } else if (lum > 0.38) {
-              ctx.fillStyle = `rgba(92, 122, 255, ${0.6 + lum * 0.4})`;
+              ctx.fillStyle = `rgba(212, 212, 220, ${0.55 + lum * 0.45})`;
             } else {
-              ctx.fillStyle = `rgba(20, 56, 255, ${0.45 + lum * 0.55})`;
+              ctx.fillStyle = `rgba(128, 128, 140, ${0.35 + lum * 0.55})`;
             }
             ctx.fillText(ch, cx, cy);
           } else {
-            // Halftone dither mode (Hermes engraving style)
+            // Halftone dither mode (Archival monochrome engraving style)
             const radius = (lum * cell) * 0.46;
             ctx.beginPath();
             ctx.arc(cx, cy, Math.max(0.7, radius), 0, Math.PI * 2);
@@ -144,8 +144,8 @@ export function ProfileAndAscii({
               lum > 0.68
                 ? '#E8DCC4'
                 : lum > 0.38
-                ? '#3B5BFF'
-                : '#0B24FB';
+                ? '#A1A1AA'
+                : '#52525B';
             ctx.fill();
           }
         }
@@ -187,7 +187,7 @@ export function ProfileAndAscii({
           >
             <div
               data-cursor="inspect"
-              className="relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[#070A18] aspect-square"
+              className="relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[#09090C] aspect-square"
             >
               {mode === 'original' ? (
                 <img
@@ -220,7 +220,7 @@ export function ProfileAndAscii({
                   onClick={() => setMode(item)}
                   className={`min-h-[30px] font-mono-tech text-[10px] tracking-[0.12em] uppercase rounded-[2px] transition-colors cursor-pointer ${
                     mode === item
-                      ? 'bg-[var(--accent-cobalt)] text-white font-semibold'
+                      ? 'bg-[var(--accent)] text-[var(--accent-ink)] font-semibold'
                       : 'text-[var(--ink-muted)] hover:text-[var(--ink-primary)]'
                   }`}
                 >
@@ -237,7 +237,7 @@ export function ProfileAndAscii({
             style={{ '--reveal-delay': '110ms' } as React.CSSProperties}
           >
             <div className="flex flex-wrap items-center gap-3 mb-2">
-              <span className="eyebrow text-[var(--accent-cobalt-soft)]">
+              <span className="eyebrow text-[var(--accent-soft)]">
                 01 // IDENTITY
               </span>
               <span className="text-[var(--ink-faint)]">/</span>
@@ -299,7 +299,7 @@ export function ProfileAndAscii({
             {/* GitHub Stat Line */}
             <div className="mt-5 pt-4 border-t border-[var(--rule-hairline)] font-mono-tech text-xs text-[var(--ink-muted)]">
               <div className="flex items-center gap-2">
-                <Github className="w-3.5 h-3.5 text-[var(--accent-cobalt-soft)] shrink-0" />
+                <Github className="w-3.5 h-3.5 text-[var(--accent-soft)] shrink-0" />
                 <span>
                   {followers} followers · {publicRepos} public repos · {PROFILE.education}
                 </span>

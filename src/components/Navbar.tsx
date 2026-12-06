@@ -96,7 +96,7 @@ export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
             {/* Hermes-inspired winged cipher crest */}
             <svg
               viewBox="0 0 36 24"
-              className="w-7 h-5 text-[var(--accent-cobalt-soft)]"
+              className="w-7 h-5 text-[var(--accent-soft)]"
               fill="none"
               aria-hidden="true"
             >
@@ -161,7 +161,7 @@ export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
             href={`mailto:${PROFILE.email}`}
             className={`hidden sm:inline-flex items-center gap-1.5 h-9 px-4 rounded-[var(--radius-sm)] font-mono-tech text-[11px] font-medium tracking-[0.12em] uppercase transition-all duration-200 ${
               pinned
-                ? 'bg-[var(--accent-cobalt)] text-white hover:bg-[var(--accent-cobalt-hover)]'
+                ? 'bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]'
                 : 'bg-[var(--ink-primary)] text-[var(--bg-obsidian)] hover:opacity-90'
             }`}
           >
@@ -195,7 +195,7 @@ export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
                   className="min-h-[44px] px-2 text-left eyebrow text-[var(--ink-text)] hover:text-[var(--ink-primary)] border-b border-[var(--rule-hairline)] last:border-b-0 flex items-center justify-between cursor-pointer"
                 >
                   <span>{item.label}</span>
-                  <span className="text-[var(--accent-cobalt-soft)]">→</span>
+                  <span className="text-[var(--accent-soft)]">→</span>
                 </button>
               )
             )}
@@ -203,7 +203,7 @@ export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noreferrer"
-              className="mt-3 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--accent-cobalt)] text-white font-mono-tech text-xs tracking-[0.12em] uppercase"
+              className="mt-3 min-h-[44px] inline-flex items-center justify-center gap-2 rounded-[var(--radius-sm)] bg-[var(--accent)] text-[var(--accent-ink)] font-mono-tech text-xs tracking-[0.12em] uppercase"
             >
               GITHUB @AVIRAL27
               <ArrowUpRight className="w-4 h-4" />
@@ -218,7 +218,7 @@ export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
       >
         <div
           ref={progressRef}
-          className="h-full w-full origin-left bg-[var(--accent-cobalt-soft)] opacity-80"
+          className="h-full w-full origin-left bg-[var(--accent-soft)] opacity-75"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>

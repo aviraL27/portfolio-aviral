@@ -1,29 +1,30 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Option 4: Monochrome Ink & Archival Cream Palette */
-  --bg-obsidian: #09090B;
-  --bg-surface: #111114;
-  --bg-well: #0D0D10;
-  --bg-elevated: #1A1A1F;
+  /* Palette 2 (Default): Warm Cashmere, Dusty Rose & Plum Umber */
+  --bg-obsidian: #F4EDE8;
+  --bg-surface: #EBE1DA;
+  --bg-well: #FCF8F5;
+  --bg-elevated: #E5D6CF;
 
-  --accent: #E8DCC4;
-  --accent-hover: #F3EAD8;
-  --accent-soft: #E8DCC4;
-  --accent-ink: #09090B;
-  --accent-rgb: 232 220 196;
-  --footer-bg: #101014;
-  --ink-cream: #E8DCC4;
+  --accent: #9F4850;
+  --accent-hover: #883B42;
+  --accent-soft: #6B3E4B;
+  --accent-secondary: #6B3E4B;
+  --accent-ink: #FCF8F5;
+  --accent-rgb: 159 72 80;
+  --footer-bg: #59333E;
+  --ink-cream: #F4EDE8;
 
-  --ink-primary: #FFFFFF;
-  --ink-text: #D8D8DF;
-  --ink-muted: #8E8E99;
-  --ink-faint: #5E5E68;
+  --ink-primary: #261A1E;
+  --ink-text: #453238;
+  --ink-muted: #725D63;
+  --ink-faint: #8F7A80;
 
-  --rule-hairline: rgba(228, 228, 234, 0.11);
-  --rule-edge: rgba(228, 228, 234, 0.24);
+  --rule-hairline: rgba(38, 26, 30, 0.11);
+  --rule-edge: rgba(38, 26, 30, 0.23);
 
   /* Impeccable Typography & Spacing Scale */
   --font-display: "Alumni Sans", "Oswald", sans-serif;
@@ -39,28 +40,29 @@
   --radius-md: 8px;
 }
 
-html[data-theme="light"] {
-  color-scheme: light;
-  --bg-obsidian: #F7F6F2;
-  --bg-surface: #EFECE4;
-  --bg-well: #FFFFFF;
-  --bg-elevated: #E6E2D8;
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-obsidian: #1B1416;
+  --bg-surface: #241B1E;
+  --bg-well: #2B2024;
+  --bg-elevated: #382A2F;
 
-  --accent: #111114;
-  --accent-hover: #27272C;
-  --accent-soft: #18181B;
-  --accent-ink: #FFFFFF;
-  --accent-rgb: 24 24 27;
-  --footer-bg: #111114;
-  --ink-cream: #18181B;
+  --accent: #D47E84;
+  --accent-hover: #DF9197;
+  --accent-soft: #E3C2B4;
+  --accent-secondary: #D6BCAA;
+  --accent-ink: #1B1416;
+  --accent-rgb: 212 126 132;
+  --footer-bg: #382128;
+  --ink-cream: #F4EDE8;
 
-  --ink-primary: #0D0D10;
-  --ink-text: #27272C;
-  --ink-muted: #5A5A64;
-  --ink-faint: #7A7A85;
+  --ink-primary: #F6EFF0;
+  --ink-text: #E2D4D6;
+  --ink-muted: #AE989E;
+  --ink-faint: #877278;
 
-  --rule-hairline: rgba(13, 13, 16, 0.1);
-  --rule-edge: rgba(13, 13, 16, 0.24);
+  --rule-hairline: rgba(246, 239, 240, 0.11);
+  --rule-edge: rgba(246, 239, 240, 0.23);
 }
 
 * {
@@ -95,13 +97,13 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Monochrome Etching Treatment for landing.webp */
+/* Warm Sepia-Cashmere Etching Treatment for landing.webp */
 .landing-artwork {
-  filter: grayscale(1) contrast(1.16) brightness(0.92) sepia(0.14);
+  filter: grayscale(1) sepia(0.24) contrast(1.08) brightness(0.95);
 }
 
-html[data-theme="light"] .landing-artwork {
-  filter: grayscale(1) contrast(1.12);
+html[data-theme="dark"] .landing-artwork {
+  filter: grayscale(1) sepia(0.26) contrast(1.12) brightness(0.9);
 }
 
 .font-display {
@@ -311,13 +313,13 @@ button:focus-visible {
   clip-path: inset(0% 0 0 0 round var(--radius-sm));
   transform: translate3d(0, 0, 0) scale(1);
   border-color: var(--rule-hairline);
-  box-shadow: 0 14px 36px -14px rgba(0, 0, 0, 0.48);
+  box-shadow: 0 14px 36px -14px rgba(38, 26, 30, 0.24);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .project-card-shell:hover .video-stage[data-visible="true"] {
     border-color: rgb(var(--accent-rgb) / 0.55);
-    box-shadow: 0 18px 42px -12px rgba(0, 0, 0, 0.62);
+    box-shadow: 0 18px 42px -12px rgba(38, 26, 30, 0.34);
   }
 }
 

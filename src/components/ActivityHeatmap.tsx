@@ -24,19 +24,19 @@ const MONTH_NAMES = [
 ];
 
 const LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: 'bg-[#16161B] border border-white/[0.04]',
-  1: 'bg-[#333230]',
-  2: 'bg-[#6B665D]',
-  3: 'bg-[#B3A996]',
-  4: 'bg-[#E8DCC4]',
+  0: 'bg-[#2A2023] border border-white/[0.04]',
+  1: 'bg-[#4E2F38]',
+  2: 'bg-[#7B4550]',
+  3: 'bg-[#B35C63]',
+  4: 'bg-[#F4EDE8]',
 };
 
 const LIGHT_LEVEL_CLASSES: Record<0 | 1 | 2 | 3 | 4, string> = {
-  0: 'bg-[#E5E2D8]',
-  1: 'bg-[#C4C0B6]',
-  2: 'bg-[#8E8A80]',
-  3: 'bg-[#4A4843]',
-  4: 'bg-[#111114]',
+  0: 'bg-[#EAE0D9]',
+  1: 'bg-[#DEC2C2]',
+  2: 'bg-[#C78F94]',
+  3: 'bg-[#9F4850]',
+  4: 'bg-[#59333E]',
 };
 
 export function ActivityHeatmap({ data, loading }: ActivityHeatmapProps) {

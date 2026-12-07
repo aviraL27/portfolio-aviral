@@ -1,39 +1,41 @@
 # Design System & Style Specification (`style.md`)
 
-> Aesthetic direction: **Hermes Agent** monochrome editorial printmaking meets **Impeccable** typographic discipline and **piyushgarg.dev** structure.
+> Aesthetic direction: **Hermes Agent** warm cashmere & editorial printmaking meets **Impeccable** typographic discipline and **piyushgarg.dev** structure.
 
 ---
 
 ## 1. Color Palette & Theme Tokens
 
-### Dark Mode (Default — Monochrome Ink & Archival Cream)
+### Daylight Mode (Default — Warm Cashmere, Dusty Rose & Plum Umber)
 | Token | Value | Role |
 | :--- | :--- | :--- |
-| `--bg-obsidian` | `#09090B` | Primary page canvas |
-| `--bg-surface` | `#111114` | Alternating section surface |
-| `--bg-well` | `#0D0D10` | Card and terminal container wells |
-| `--bg-elevated` | `#1A1A1F` | Secondary interactive button surfaces and metric pills |
-| `--accent` | `#E8DCC4` | Active terminal tabs, pinned CTA, mode toggles |
-| `--accent-hover` | `#F3EAD8` | Hover state for primary cream buttons |
-| `--accent-soft` | `#E8DCC4` | Links, FAQ titles, scroll hairline, live pulse indicator |
-| `--accent-ink` | `#09090B` | High-contrast dark ink on `--accent` surfaces |
-| `--footer-bg` | `#101014` | Oversized archival charcoal footer |
-| `--ink-cream` | `#E8DCC4` | Warm engraving accent, peak heatmap swatch, metric pills |
-| `--ink-primary` | `#FFFFFF` | Headings and active text |
-| `--ink-text` | `#D8D8DF` | Body copy |
-| `--ink-muted` | `#8E8E99` | Eyebrows, metadata, subtitles |
-| `--rule-hairline` | `rgba(228, 228, 234, 0.11)` | Section borders and card outlines |
-| `--rule-edge` | `rgba(228, 228, 234, 0.24)` | Dashed FAQ dividers and emphasized rules |
+| `--bg-obsidian` | `#F4EDE8` | Warm cashmere primary canvas |
+| `--bg-surface` | `#EBE1DA` | Alternating blush limestone section surface |
+| `--bg-well` | `#FCF8F5` | Raised soft alabaster cards |
+| `--bg-elevated` | `#E5D6CF` | Champagne-blush metric pills and hover surfaces |
+| `--accent` | `#9F4850` | Dusty rose-clay active tabs, pinned CTA, mode toggles, FAQ titles |
+| `--accent-hover` | `#883B42` | Hover state for primary rose-clay buttons |
+| `--accent-soft` | `#6B3E4B` | Deep fig-plum links and subtle emphasis |
+| `--accent-secondary` | `#6B3E4B` | Stack quadrant icons and live status indicator |
+| `--accent-ink` | `#FCF8F5` | Soft alabaster text on `--accent` surfaces |
+| `--footer-bg` | `#59333E` | Deep fig-plum oversized footer |
+| `--ink-cream` | `#F4EDE8` | Warm cashmere badge text on dark frames |
+| `--ink-primary` | `#261A1E` | Deep plum-umber headings |
+| `--ink-text` | `#453238` | Warm umber body copy |
+| `--ink-muted` | `#725D63` | Mauve-taupe eyebrows and metadata |
+| `--rule-hairline` | `rgba(38, 26, 30, 0.11)` | Section borders and card outlines |
+| `--rule-edge` | `rgba(38, 26, 30, 0.23)` | Dashed FAQ dividers and emphasized rules |
 
-### Light Mode (Archival Paper Inversion)
+### Warm Night Mode (Toggle — Plum-Cocoa & Warm Rose)
 | Token | Value | Role |
 | :--- | :--- | :--- |
-| `--bg-obsidian` | `#F7F6F2` | Warm archival paper background |
-| `--bg-surface` | `#EFECE4` | Alternating section paper tint |
-| `--bg-well` | `#FFFFFF` | Raised card surfaces |
-| `--ink-primary` | `#0D0D10` | High-contrast ink |
-| `--accent` | `#111114` | Obsidian ink active tabs and controls |
-| `--accent-ink` | `#FFFFFF` | White text on dark obsidian active controls |
+| `--bg-obsidian` | `#1B1416` | Plum-cocoa canvas |
+| `--bg-surface` | `#241B1E` | Roasted cocoa alternating surface |
+| `--bg-well` | `#2B2024` | Raised card wells |
+| `--ink-primary` | `#F6EFF0` | Warm ivory ink |
+| `--accent` | `#D47E84` | Warm rose active tabs and controls |
+| `--accent-ink` | `#1B1416` | Deep plum-cocoa text on active controls |
+| `--footer-bg` | `#382128` | Deep plum-cocoa footer |
 
 ---
 
@@ -62,5 +64,5 @@
 ## 4. Motion, Hashing & Procedural Textures
 - **Smooth Scroll**: **Lenis** (`lerp: 0.085`, `smoothWheel: true`, `syncTouch: false` so mobile touch scrolling stays native and responsive). Disabled automatically when `prefers-reduced-motion: reduce` is active.
 - **Identity Hashing (`HashScrambleText`)**: Cycles between `apocalypse` and `aviral` using progressive left-to-right glyph resolution (`0123456789abcdef#$%&*_<>/[]`) inside a fixed `10ch` width slot to guarantee zero horizontal layout shift.
-- **ASCII Portrait Canvas (`ProfileAndAscii`)**: Samples `/media/my-pic.jpg` luminance onto an offscreen canvas (` .:-=+*#%@` character ramp) and renders archival cream + monochrome silver/graphite glyphs with pointer/touch ripple illumination and `ASCII` / `HALFTONE` / `ORIGINAL` modes.
+- **ASCII Portrait Canvas (`ProfileAndAscii`)**: Samples `/media/my-pic.jpg` luminance onto an offscreen canvas (` .:-=+*#%@` character ramp) and renders warm cashmere (`#F4EDE8`), champagne (`#D6BCAA`), and dusty rose (`#C87278` / `#B35C63`) glyphs over `#1F171A` with pointer/touch ripple illumination and `ASCII` / `HALFTONE` / `ORIGINAL` modes.
 - **Viewport Video Budget (`LazyVideo`)**: All 7 `.mp4` loops use `IntersectionObserver` (`threshold: 0.15`) to play only when visible and `preload="metadata"` to minimize mobile cellular bandwidth.

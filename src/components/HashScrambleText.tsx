@@ -102,8 +102,8 @@ export function HashScrambleText({
         <span
           className={`inline-block h-1.5 w-1.5 rounded-full transition-colors duration-200 ${
             scrambling
-              ? 'bg-[var(--ink-cream)]'
-              : 'bg-[var(--accent-soft)]'
+              ? 'bg-[var(--accent)]'
+              : 'bg-[var(--accent-secondary)]'
           }`}
         />
       )}

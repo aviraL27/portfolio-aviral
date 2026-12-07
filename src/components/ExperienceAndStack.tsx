@@ -53,7 +53,7 @@ export function ExperienceAndStack() {
                   className="reveal-up surface-card p-5"
                 >
                   <div className="flex items-center gap-2.5">
-                    <Icon className="w-4 h-4 text-[var(--accent-soft)] shrink-0" />
+                    <Icon className="w-4 h-4 text-[var(--accent-secondary)] shrink-0" />
                     <h3 className="text-base font-semibold text-[var(--ink-primary)]">
                       {q.category}
                     </h3>
@@ -99,7 +99,7 @@ export function ExperienceAndStack() {
                     aria-expanded={isOpen}
                     className="w-full py-5 flex items-center justify-between gap-4 text-left cursor-pointer group"
                   >
-                    <span className="text-base sm:text-[17px] font-medium text-[var(--accent-soft)] group-hover:text-[var(--ink-primary)] transition-colors">
+                    <span className="text-base sm:text-[17px] font-medium text-[var(--accent)] group-hover:text-[var(--ink-primary)] transition-colors">
                       {faq.question}
                     </span>
                     <Plus

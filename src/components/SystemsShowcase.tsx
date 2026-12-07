@@ -35,11 +35,11 @@ function ProjectCard({ sys, index, detailMode }: ProjectCardProps) {
       }
       className="project-card-shell group flex flex-col surface-card p-4 sm:p-5 md:hover:-translate-y-0.5"
     >
-      {/* 1. Video Viewport Arrives First (Shutter Curtain + Archival Scanline Sweep) */}
+      {/* 1. Video Viewport Arrives First (Shutter Curtain + Rose-Champagne Scanline Sweep) */}
       <div
         data-cursor="inspect"
         data-visible={inView}
-        className="video-stage rounded-[var(--radius-sm)] overflow-hidden border bg-[#08080A] aspect-square mb-5"
+        className="video-stage rounded-[var(--radius-sm)] overflow-hidden border bg-[#1B1416] aspect-square mb-5"
       >
         {sys.screenshotSrc ? (
           <img
@@ -59,7 +59,7 @@ function ProjectCard({ sys, index, detailMode }: ProjectCardProps) {
         <div className="video-scanline" aria-hidden="true" />
 
         {/* Subtle Corner Index Stamp */}
-        <span className="video-index-badge pointer-events-none absolute top-2.5 left-2.5 px-2 py-0.5 rounded-[2px] bg-[#09090B]/85 backdrop-blur-sm border border-white/15 font-mono-tech text-[10px] tracking-[0.12em] text-[#E8DCC4]">
+        <span className="video-index-badge pointer-events-none absolute top-2.5 left-2.5 px-2 py-0.5 rounded-[2px] bg-[#1B1416]/85 backdrop-blur-sm border border-white/15 font-mono-tech text-[10px] tracking-[0.12em] text-[#F4EDE8]">
           {sys.index}
         </span>
       </div>
@@ -131,7 +131,7 @@ function ProjectCard({ sys, index, detailMode }: ProjectCardProps) {
             {badges.map((metric) => (
               <span
                 key={metric}
-                className="px-2 py-0.5 rounded-[2px] bg-[var(--bg-elevated)] border border-[var(--rule-edge)] font-mono-tech text-[10px] tracking-[0.06em] text-[var(--ink-cream)]"
+                className="px-2 py-0.5 rounded-[2px] bg-[var(--bg-elevated)] border border-[var(--rule-edge)] font-mono-tech text-[10px] tracking-[0.06em] text-[var(--ink-primary)]"
               >
                 {metric}
               </span>
@@ -167,7 +167,7 @@ export function SystemsShowcase() {
           className="reveal-up flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16"
         >
           <div className="max-w-[640px]">
-            <div className="flex items-center gap-2.5 eyebrow text-[var(--accent-soft)] mb-3">
+            <div className="flex items-center gap-2.5 eyebrow text-[var(--accent)] mb-3">
               <span>02 // SELECTED WORK</span>
             </div>
             <h2 className="display-section">Products &amp; Systems Built</h2>

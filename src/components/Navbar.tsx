@@ -96,7 +96,7 @@ export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
             {/* Hermes-inspired winged cipher crest */}
             <svg
               viewBox="0 0 36 24"
-              className="w-7 h-5 text-[var(--accent-soft)]"
+              className="w-7 h-5 text-[var(--accent)]"
               fill="none"
               aria-hidden="true"
             >
@@ -195,7 +195,7 @@ export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
                   className="min-h-[44px] px-2 text-left eyebrow text-[var(--ink-text)] hover:text-[var(--ink-primary)] border-b border-[var(--rule-hairline)] last:border-b-0 flex items-center justify-between cursor-pointer"
                 >
                   <span>{item.label}</span>
-                  <span className="text-[var(--accent-soft)]">→</span>
+                  <span className="text-[var(--accent)]">→</span>
                 </button>
               )
             )}
@@ -218,7 +218,7 @@ export function Navbar({ theme, onToggleTheme, onScrollTo }: NavbarProps) {
       >
         <div
           ref={progressRef}
-          className="h-full w-full origin-left bg-[var(--accent-soft)] opacity-75"
+          className="h-full w-full origin-left bg-[var(--accent)] opacity-85"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>

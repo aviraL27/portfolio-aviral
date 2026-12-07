@@ -67,7 +67,7 @@ export function ProfileAndAscii({
 
       ctx.save();
       ctx.scale(dpr, dpr);
-      ctx.fillStyle = '#09090C';
+      ctx.fillStyle = '#1F171A';
       ctx.fillRect(0, 0, cssW, cssH);
 
       const cell = cssW < 300 ? 7 : 8;
@@ -128,24 +128,24 @@ export function ProfileAndAscii({
             );
             const ch = ASCII_RAMP[charIdx];
             if (boost > 0.14 || lum > 0.68) {
-              ctx.fillStyle = `rgba(232, 220, 196, ${0.72 + lum * 0.28})`;
+              ctx.fillStyle = `rgba(244, 237, 232, ${0.74 + lum * 0.26})`;
             } else if (lum > 0.38) {
-              ctx.fillStyle = `rgba(212, 212, 220, ${0.55 + lum * 0.45})`;
+              ctx.fillStyle = `rgba(214, 188, 170, ${0.6 + lum * 0.4})`;
             } else {
-              ctx.fillStyle = `rgba(128, 128, 140, ${0.35 + lum * 0.55})`;
+              ctx.fillStyle = `rgba(200, 114, 120, ${0.42 + lum * 0.55})`;
             }
             ctx.fillText(ch, cx, cy);
           } else {
-            // Halftone dither mode (Archival monochrome engraving style)
+            // Halftone dither mode (Cashmere, Champagne & Dusty Rose engraving)
             const radius = (lum * cell) * 0.46;
             ctx.beginPath();
             ctx.arc(cx, cy, Math.max(0.7, radius), 0, Math.PI * 2);
             ctx.fillStyle =
               lum > 0.68
-                ? '#E8DCC4'
+                ? '#F4EDE8'
                 : lum > 0.38
-                ? '#A1A1AA'
-                : '#52525B';
+                ? '#D6BCAA'
+                : '#B35C63';
             ctx.fill();
           }
         }
@@ -187,7 +187,7 @@ export function ProfileAndAscii({
           >
             <div
               data-cursor="inspect"
-              className="relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[#09090C] aspect-square"
+              className="relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[#1F171A] aspect-square"
             >
               {mode === 'original' ? (
                 <img
@@ -244,7 +244,7 @@ export function ProfileAndAscii({
               <HashScrambleText
                 primary={PROFILE.handlePrimary}
                 secondary={PROFILE.handleSecondary}
-                className="text-xs text-[var(--ink-cream)]"
+                className="text-xs text-[var(--accent-soft)] font-medium"
               />
             </div>
 

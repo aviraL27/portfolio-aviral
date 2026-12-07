@@ -38,7 +38,7 @@ export function Hero() {
             className="hero-enter flex items-center gap-4 mb-6"
             style={{ '--hero-delay': '0ms' } as CSSProperties}
           >
-            <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[#08080A]">
+            <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[#1F171A]">
               <LazyVideo
                 src={HERO_FIGURE_VIDEO}
                 poster="/media/crimson-mask-poster.jpg"
@@ -82,7 +82,7 @@ export function Hero() {
               <span>QUICK CONNECT</span>
             </div>
 
-            <div className="rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[var(--bg-well)]">
+            <div className="rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[var(--bg-well)] shadow-[0_14px_34px_rgba(38,26,30,0.09)]">
               <div className="grid grid-cols-4 border-b border-[var(--rule-hairline)]">
                 {TERMINAL_TABS.map((tab) => {
                   const active = tab.id === activeTabId;
@@ -106,14 +106,14 @@ export function Hero() {
                 })}
               </div>
 
-              <div className="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5 bg-[var(--bg-obsidian)]">
+              <div className="px-3.5 sm:px-4 py-3 flex items-center justify-between gap-2.5 bg-[#261A1E]">
                 <a
                   href={activeTab.href}
                   target={activeTab.external ? '_blank' : undefined}
                   rel={activeTab.external ? 'noreferrer' : undefined}
-                  className="min-w-0 flex items-center gap-2 font-mono-tech text-xs sm:text-[13px] text-[var(--ink-primary)] hover:text-[var(--accent-soft)] transition-colors"
+                  className="min-w-0 flex items-center gap-2 font-mono-tech text-xs sm:text-[13px] text-[#F4EDE8] hover:text-[#D6BCAA] transition-colors"
                 >
-                  <span className="text-[var(--accent-soft)] select-none shrink-0">
+                  <span className="text-[#D47E84] select-none shrink-0">
                     &gt;
                   </span>
                   <span className="break-all">{activeTab.display}</span>
@@ -126,10 +126,10 @@ export function Hero() {
                       onClick={handleCopy}
                       title={`Copy ${activeTab.label}`}
                       aria-label={`Copy ${activeTab.label}`}
-                      className="h-8 w-8 inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer"
+                      className="h-8 w-8 inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[#D6BCAA] hover:text-[#FCF8F5] hover:bg-white/10 transition-colors cursor-pointer"
                     >
                       {copied ? (
-                        <Check className="w-4 h-4 text-[var(--accent-soft)]" />
+                        <Check className="w-4 h-4 text-[#D47E84]" />
                       ) : (
                         <Copy className="w-4 h-4" />
                       )}
@@ -142,7 +142,7 @@ export function Hero() {
                       download={activeTab.download}
                       title="Download Resume PDF"
                       aria-label="Download Resume PDF"
-                      className="h-8 w-8 inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
+                      className="h-8 w-8 inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[#D6BCAA] hover:text-[#FCF8F5] hover:bg-white/10 transition-colors"
                     >
                       <Download className="w-4 h-4" />
                     </a>
@@ -154,7 +154,7 @@ export function Hero() {
                     rel={activeTab.external ? 'noreferrer' : undefined}
                     title={activeTab.actionLabel}
                     aria-label={activeTab.actionLabel}
-                    className="h-8 w-8 inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[var(--ink-muted)] hover:text-[var(--ink-primary)] hover:bg-[var(--bg-elevated)] transition-colors"
+                    className="h-8 w-8 inline-flex items-center justify-center rounded-[var(--radius-sm)] text-[#D6BCAA] hover:text-[#FCF8F5] hover:bg-white/10 transition-colors"
                   >
                     {activeTab.id === 'email' ? (
                       <Mail className="w-4 h-4" />
@@ -168,12 +168,12 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right Artwork Column (Larger landing.webp with monochrome etching filter) */}
+        {/* Right Artwork Column (Larger landing.webp with warm sepia-cashmere etching filter) */}
         <div className="lg:col-span-7">
-          <div className="hero-art-enter relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[var(--bg-well)] shadow-[0_24px_64px_rgba(0,0,0,0.35)]">
+          <div className="hero-art-enter relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[var(--bg-well)] shadow-[0_24px_64px_rgba(38,26,30,0.16)]">
             <img
               src="/media/landing.webp"
-              alt="Monochrome stippled engraving of horsemen riding across an expansive starburst horizon"
+              alt="Warm sepia stippled engraving of horsemen riding across an expansive starburst horizon"
               className="landing-artwork w-full h-auto block object-cover aspect-[16/10]"
             />
           </div>

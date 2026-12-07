@@ -8,7 +8,7 @@ interface FooterProps {
 
 export function Footer({ onScrollTo }: FooterProps) {
   return (
-    <footer className="relative isolate overflow-hidden bg-[var(--footer-bg)] text-white pt-16 sm:pt-24 pb-12">
+    <footer className="relative isolate overflow-hidden bg-[var(--footer-bg)] text-[#F4EDE8] pt-16 sm:pt-24 pb-12">
       {/* Translucent Halftone / Engraving Backdrop derived from landing.webp */}
       <div
         aria-hidden="true"
@@ -19,7 +19,7 @@ export function Footer({ onScrollTo }: FooterProps) {
           alt=""
           className="w-full h-full object-cover object-center grayscale contrast-125"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#101014]/45 via-[#101014]/82 to-[#101014]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#59333E]/45 via-[#59333E]/80 to-[#59333E]" />
       </div>
 
       {/* Massive Low-Opacity Watermark */}
@@ -27,7 +27,7 @@ export function Footer({ onScrollTo }: FooterProps) {
         aria-hidden="true"
         className="pointer-events-none select-none absolute inset-x-0 top-14 sm:top-10 flex justify-center overflow-hidden"
       >
-        <span className="font-display font-bold uppercase leading-none text-white/[0.07] text-[22vw] sm:text-[18vw] whitespace-nowrap tracking-tight">
+        <span className="font-display font-bold uppercase leading-none text-[#F4EDE8]/[0.09] text-[22vw] sm:text-[18vw] whitespace-nowrap tracking-tight">
           APOCALYPSE
         </span>
       </div>
@@ -36,17 +36,17 @@ export function Footer({ onScrollTo }: FooterProps) {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-10 pb-16 sm:pb-24">
           {/* Brand Crest Column */}
           <div className="col-span-2 sm:col-span-3 lg:col-span-1">
-            <div className="inline-flex flex-col items-start border border-white/60 bg-black/20 px-3 py-2.5 rounded-[var(--radius-sm)]">
+            <div className="inline-flex flex-col items-start border border-[#F4EDE8]/45 bg-[#261A1E]/45 px-3 py-2.5 rounded-[var(--radius-sm)]">
               <HashScrambleText
                 primary={PROFILE.handlePrimary}
                 secondary={PROFILE.handleSecondary}
-                className="text-sm font-semibold text-white"
+                className="text-sm font-semibold text-[#F4EDE8]"
               />
-              <span className="mt-1 font-mono-tech text-[9px] tracking-[0.16em] uppercase text-white/80">
+              <span className="mt-1 font-mono-tech text-[9px] tracking-[0.16em] uppercase text-[#F4EDE8]/80">
                 AVIRAL JOSHI
               </span>
             </div>
-            <p className="mt-4 font-mono-tech text-[10px] tracking-[0.14em] uppercase text-white/85">
+            <p className="mt-4 font-mono-tech text-[10px] tracking-[0.14em] uppercase text-[#F4EDE8]/85">
               SYSTEMS · AI · SOFTWARE ENGINEER
             </p>
           </div>

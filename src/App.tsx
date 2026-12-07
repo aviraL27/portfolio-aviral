@@ -11,7 +11,7 @@ import { ProfileAndAscii } from './components/ProfileAndAscii';
 import { SystemsShowcase } from './components/SystemsShowcase';
 
 export function App() {
-  const [theme, setTheme] = useState<'dark' | 'light'>('dark');
+  const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [heatmap, setHeatmap] = useState<HeatmapPayload | null>(null);
   const [loadingHeatmap, setLoadingHeatmap] = useState(true);
   const lenisRef = useRef<Lenis | null>(null);

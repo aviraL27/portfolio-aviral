@@ -28,7 +28,7 @@ export function ExperienceAndStack() {
   return (
     <section
       id="stack"
-      className="section-band border-b border-[var(--rule-hairline)]"
+      className="section-band section-engraving border-b border-[var(--rule-hairline)]"
     >
       <div className="editorial-container space-y-16 sm:space-y-20">
         {/* Technical Stack */}

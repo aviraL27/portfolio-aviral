@@ -20,14 +20,8 @@ export function HashScrambleText({
   const [targetIndex, setTargetIndex] = useState<0 | 1>(0);
   const [display, setDisplay] = useState(primary);
   const [scrambling, setScrambling] = useState(false);
-  const rafRef = useRef<number | null>(null);
-  const reducedMotion = useRef(false);
-
-  useEffect(() => {
-    reducedMotion.current =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  }, []);
+  const [inkOffset, setInkOffset] = useState(false);
+  const rafRef = useRef(0);
 
   const triggerNext = () => {
     setTargetIndex((prev) => (prev === 0 ? 1 : 0));
@@ -42,20 +36,29 @@ export function HashScrambleText({
 
   useEffect(() => {
     const target = targetIndex === 0 ? primary : secondary;
-    if (reducedMotion.current) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const finish = () => {
+      cancelAnimationFrame(rafRef.current);
       setDisplay(target);
+      setScrambling(false);
+      setInkOffset(false);
+    };
+
+    if (motion.matches) {
+      finish();
       return;
     }
 
-    if (rafRef.current) cancelAnimationFrame(rafRef.current);
     setScrambling(true);
+    setInkOffset(false);
 
     const maxLen = Math.max(primary.length, secondary.length);
     const startTime = performance.now();
     const duration = 680;
 
     const tick = (now: number) => {
-      const progress = Math.min((now - startTime) / duration, 1);
+      const elapsed = now - startTime;
+      const progress = Math.min(elapsed / duration, 1);
       const lockedCount = Math.floor(progress * maxLen);
 
       let out = '';
@@ -73,17 +76,22 @@ export function HashScrambleText({
       setDisplay(out);
 
       if (progress < 1) {
+        if (elapsed >= duration - 120) setInkOffset(true);
         rafRef.current = requestAnimationFrame(tick);
       } else {
-        setDisplay(target);
-        setScrambling(false);
+        finish();
       }
     };
 
+    const onMotionChange = () => {
+      if (motion.matches) finish();
+    };
+    motion.addEventListener('change', onMotionChange);
     rafRef.current = requestAnimationFrame(tick);
 
     return () => {
-      if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      cancelAnimationFrame(rafRef.current);
+      motion.removeEventListener('change', onMotionChange);
     };
   }, [targetIndex, primary, secondary]);
 
@@ -108,10 +116,13 @@ export function HashScrambleText({
         />
       )}
       <span
-        className="inline-block tabular-nums tracking-[0.04em]"
+        className="relative inline-block tabular-nums tracking-[0.04em]"
         style={{ minWidth: `${maxChars}ch` }}
       >
         {display}
+        {inkOffset && (
+          <span className="handle-ink-offset" aria-hidden="true">{display}</span>
+        )}
       </span>
     </button>
   );

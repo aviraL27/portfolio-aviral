@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Check, Copy, Download, ExternalLink, Mail, Terminal } from 'lucide-react';
 import {
   HERO_FIGURE_VIDEO,
@@ -7,6 +7,94 @@ import {
   type TerminalTab,
 } from '../data/portfolio';
 import { LazyVideo } from './LazyVideo';
+
+function HeroEngraving() {
+  const frameRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+
+    const motion = window.matchMedia(
+      '(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    );
+    let visible = true;
+    let pointer: PointerEvent | null = null;
+    let rafId = 0;
+
+    const paint = () => {
+      rafId = 0;
+      const { left, top, width, height } = frame.getBoundingClientRect();
+      const clamp = (value: number) => Math.max(-1, Math.min(1, value));
+      const x = pointer ? clamp(((pointer.clientX - left) / width) * 2 - 1) : 0;
+      const y = pointer ? clamp(((pointer.clientY - top) / height) * 2 - 1) : 0;
+      const scroll = clamp(-top / height);
+      frame.style.setProperty('--engraving-x', `${x * 6}px`);
+      frame.style.setProperty('--engraving-y', `${y * 4 + scroll * 5}px`);
+    };
+
+    const schedule = () => {
+      if (motion.matches && visible && !rafId) rafId = requestAnimationFrame(paint);
+    };
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === 'touch' || !motion.matches) return;
+      pointer = event;
+      schedule();
+    };
+    const leave = () => {
+      pointer = null;
+      schedule();
+    };
+    const resetMotion = () => {
+      cancelAnimationFrame(rafId);
+      rafId = 0;
+      pointer = null;
+      frame.style.removeProperty('--engraving-x');
+      frame.style.removeProperty('--engraving-y');
+      schedule();
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) schedule();
+    });
+    observer.observe(frame);
+    frame.addEventListener('pointermove', move, { passive: true });
+    frame.addEventListener('pointerleave', leave);
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    motion.addEventListener('change', resetMotion);
+    schedule();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      observer.disconnect();
+      frame.removeEventListener('pointermove', move);
+      frame.removeEventListener('pointerleave', leave);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      motion.removeEventListener('change', resetMotion);
+    };
+  }, []);
+
+  return (
+    <div ref={frameRef} className="hero-engraving lg:col-span-7">
+      <div className="hero-art-enter hero-engraving-frame">
+        <div className="hero-engraving-print landing-artwork">
+          <img
+            src="/media/landing.webp"
+            alt="Warm sepia stippled engraving of horsemen riding across an expansive starburst horizon"
+            className="hero-engraving-sky"
+            width={1200}
+            height={675}
+          />
+          <div className="hero-engraving-horizon" aria-hidden="true" />
+          <div className="hero-engraving-riders" aria-hidden="true" />
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export function Hero() {
   const [activeTabId, setActiveTabId] = useState<TerminalTab['id']>('email');
@@ -168,16 +256,7 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Right Artwork Column (Larger landing.webp with warm sepia-cashmere etching filter) */}
-        <div className="lg:col-span-7">
-          <div className="hero-art-enter relative rounded-[var(--radius-sm)] overflow-hidden border border-[var(--rule-edge)] bg-[var(--bg-well)] shadow-[0_24px_64px_rgba(38,26,30,0.16)]">
-            <img
-              src="/media/landing.webp"
-              alt="Warm sepia stippled engraving of horsemen riding across an expansive starburst horizon"
-              className="landing-artwork w-full h-auto block object-cover aspect-[16/10]"
-            />
-          </div>
-        </div>
+        <HeroEngraving />
       </div>
     </section>
   );

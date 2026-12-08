@@ -106,6 +106,160 @@ html[data-theme="dark"] .landing-artwork {
   filter: grayscale(1) sepia(0.26) contrast(1.12) brightness(0.9);
 }
 
+.hero-engraving {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+}
+
+.hero-engraving::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: 7% -2% -9%;
+  background: radial-gradient(
+    ellipse at 64% 72%,
+    rgb(var(--accent-rgb) / 0.27) 0%,
+    rgb(var(--accent-rgb) / 0.12) 46%,
+    transparent 72%
+  );
+  filter: blur(14px);
+}
+
+.hero-engraving-frame {
+  overflow: hidden;
+  border: 1px solid var(--rule-edge);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-well);
+  box-shadow: 0 24px 64px rgb(38 26 30 / 0.16);
+}
+
+.hero-engraving-print {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.hero-engraving-sky {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-engraving-horizon,
+.hero-engraving-riders {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero-engraving-sky,
+  .hero-engraving-horizon,
+  .hero-engraving-riders {
+    transition: transform 160ms var(--ease);
+    transform: translate3d(
+      calc(var(--engraving-x, 0px) * var(--engraving-depth)),
+      calc(var(--engraving-y, 0px) * var(--engraving-depth)),
+      0
+    ) scale(1.032);
+  }
+
+  .hero-engraving-sky {
+    --engraving-depth: 0.16;
+  }
+
+  .hero-engraving-horizon,
+  .hero-engraving-riders {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: url("/media/landing.webp") center / cover no-repeat;
+  }
+
+  /* The masks overlap in the open sky and ground, outside the rider silhouettes. */
+  .hero-engraving-horizon {
+    --engraving-depth: 0.43;
+    mask-image: linear-gradient(transparent 36%, #000 58%, #000 66%, transparent 89%);
+  }
+
+  .hero-engraving-riders {
+    --engraving-depth: 1;
+    mask-image: radial-gradient(ellipse 29% 43% at 51% 65%, #000 65%, transparent 98%);
+  }
+}
+
+.handle-ink-offset {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: rgb(var(--accent-rgb) / 0.76);
+  animation: ink-registration 120ms var(--ease) both;
+}
+
+@keyframes ink-registration {
+  from { opacity: 1; transform: translate(2px, 1px); }
+  to { opacity: 0; transform: translate(0, 0); }
+}
+
+.footer-letterpress {
+  color: color-mix(in srgb, var(--footer-bg), #1b1416 23%);
+  text-shadow:
+    0 -1px 1px rgb(27 20 22 / 0.45),
+    0 1px 0 rgb(244 237 232 / 0.25);
+}
+
+.footer-letterpress-light {
+  color: transparent;
+  text-shadow: none;
+  background: linear-gradient(110deg, transparent 43%, rgb(255 221 198 / 0.34) 50%, transparent 57%);
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  background-repeat: no-repeat;
+  background-clip: text;
+  opacity: 0;
+}
+
+@keyframes letterpress-light {
+  0% { opacity: 0; background-position: 100% 0; }
+  18%, 82% { opacity: 1; }
+  100% { opacity: 0; background-position: 0 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-visible="true"] > .footer-letterpress > .footer-letterpress-light {
+    animation: letterpress-light 1.25s ease-in-out 120ms both;
+  }
+}
+
+.section-engraving {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.section-engraving::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset-block-start: -28px;
+  inset-inline-end: max(0px, calc((100% - 1200px) / 2));
+  width: min(64%, 490px);
+  height: 240px;
+  background: url("/media/landing.webp") right 36% / auto 630px no-repeat;
+  filter: grayscale(1) sepia(0.32) contrast(1.55);
+  mask-image: radial-gradient(ellipse 45% 62% at 48% 48%, #000 8%, transparent 96%);
+  mix-blend-mode: multiply;
+  opacity: 0.14;
+}
+
+html[data-theme="dark"] .section-engraving::before {
+  filter: grayscale(1) sepia(1) hue-rotate(310deg) saturate(1.8) contrast(1.8);
+  mix-blend-mode: screen;
+  opacity: 0.13;
+}
+
 .font-display {
   font-family: var(--font-display);
 }
@@ -316,10 +470,44 @@ button:focus-visible {
   box-shadow: 0 14px 36px -14px rgba(38, 26, 30, 0.24);
 }
 
+.project-frame-reflection {
+  position: absolute;
+  pointer-events: none;
+  inset: 2px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(115deg, transparent 43%, rgb(255 228 207 / 0.86) 50%, transparent 57%);
+  background-size: 280% 100%;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+}
+
+@keyframes project-frame-light {
+  0% { opacity: 0; background-position: 100% 0; }
+  26%, 74% { opacity: 1; }
+  100% { opacity: 0; background-position: 0 0; }
+}
+
 @media (hover: hover) and (pointer: fine) {
   .project-card-shell:hover .video-stage[data-visible="true"] {
     border-color: rgb(var(--accent-rgb) / 0.55);
     box-shadow: 0 18px 42px -12px rgba(38, 26, 30, 0.34);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-media {
+    transform: scale(1.035);
+    transition: transform 420ms var(--ease);
+  }
+
+  .project-card-shell:hover .project-media {
+    transform: translate3d(3px, -3px, 0) scale(1.035);
+  }
+
+  .project-card-shell:hover .video-stage[data-visible="true"] .project-frame-reflection {
+    animation: project-frame-light 850ms var(--ease) both;
   }
 }
 
@@ -448,6 +636,10 @@ button:focus-visible {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .handle-ink-offset {
+    display: none;
+  }
+
   .reveal-up,
   .reveal-clip,
   .video-stage,

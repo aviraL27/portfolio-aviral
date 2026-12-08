@@ -12,58 +12,62 @@ interface ProfileAndAsciiProps {
 type RenderMode = 'ascii' | 'halftone' | 'original';
 
 const ASCII_RAMP = ' .:-=+*#%@';
+const INK_TRAIL_MS = 300;
+const MAX_INK_SAMPLES = 12;
+
+interface InkSample {
+  x: number;
+  y: number;
+  time: number;
+}
 
 export function ProfileAndAscii({
   followers,
   publicRepos,
 }: ProfileAndAsciiProps) {
   const [mode, setMode] = useState<RenderMode>('ascii');
+  const [portrait, setPortrait] = useState<HTMLImageElement | null>(null);
   const { ref: sectionRef, inView } = useInView<HTMLElement>({ threshold: 0.12 });
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const imgRef = useRef<HTMLImageElement | null>(null);
-  const pointerRef = useRef<{ x: number; y: number; active: boolean }>({
-    x: -1,
-    y: -1,
-    active: false,
-  });
+  const inkTrailRef = useRef<InkSample[]>([]);
+  const pointerRef = useRef({ x: -1, y: -1, active: false });
 
   useEffect(() => {
     const img = new Image();
+    img.onload = () => setPortrait(img);
     img.src = '/media/my-pic.jpg';
-    img.onload = () => {
-      imgRef.current = img;
+
+    return () => {
+      img.onload = null;
     };
   }, []);
 
   useEffect(() => {
-    if (mode === 'original') return;
+    const canvas = canvasRef.current;
+    if (mode === 'original' || !canvas || !portrait) return;
 
-    let rafId = 0;
+    const ctx = canvas.getContext('2d');
     const offscreen = document.createElement('canvas');
     const offCtx = offscreen.getContext('2d', { willReadFrequently: true });
+    if (!ctx || !offCtx) return;
+
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let rafId = 0;
+    let visible = false;
+    let luminance: Float32Array;
 
     const renderFrame = (time: number) => {
-      const canvas = canvasRef.current;
-      const img = imgRef.current;
-      if (!canvas || !img || !offCtx) {
-        rafId = requestAnimationFrame(renderFrame);
-        return;
-      }
-
+      rafId = 0;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       const cssW = canvas.clientWidth || 320;
       const cssH = canvas.clientHeight || 320;
+      const width = Math.floor(cssW * dpr);
+      const height = Math.floor(cssH * dpr);
 
-      if (
-        canvas.width !== Math.floor(cssW * dpr) ||
-        canvas.height !== Math.floor(cssH * dpr)
-      ) {
-        canvas.width = Math.floor(cssW * dpr);
-        canvas.height = Math.floor(cssH * dpr);
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
       }
-
-      const ctx = canvas.getContext('2d');
-      if (!ctx) return;
 
       ctx.save();
       ctx.scale(dpr, dpr);
@@ -71,62 +75,68 @@ export function ProfileAndAscii({
       ctx.fillRect(0, 0, cssW, cssH);
 
       const cell = cssW < 300 ? 7 : 8;
-      const cols = Math.floor(cssW / cell);
-      const rows = Math.floor(cssH / cell);
+      const cols = Math.max(1, Math.floor(cssW / cell));
+      const rows = Math.max(1, Math.floor(cssH / cell));
 
-      offscreen.width = cols;
-      offscreen.height = rows;
+      if (!luminance || offscreen.width !== cols || offscreen.height !== rows) {
+        offscreen.width = cols;
+        offscreen.height = rows;
+        const side = Math.min(portrait.width, portrait.height);
+        const sx = (portrait.width - side) / 2;
+        const sy = (portrait.height - side) / 2;
+        offCtx.drawImage(portrait, sx, sy, side, side, 0, 0, cols, rows);
 
-      // Center-crop square sample of my-pic.jpg
-      const side = Math.min(img.width, img.height);
-      const sx = (img.width - side) / 2;
-      const sy = (img.height - side) / 2;
-      offCtx.drawImage(img, sx, sy, side, side, 0, 0, cols, rows);
-
-      const { data } = offCtx.getImageData(0, 0, cols, rows);
+        const { data } = offCtx.getImageData(0, 0, cols, rows);
+        luminance = new Float32Array(cols * rows);
+        for (let i = 0; i < luminance.length; i++) {
+          const offset = i * 4;
+          const light =
+            (0.299 * data[offset] + 0.587 * data[offset + 1] + 0.114 * data[offset + 2]) / 255;
+          luminance[i] = Math.pow(light, 0.82);
+        }
+      }
 
       ctx.font = `600 ${cell + 1}px "JetBrains Mono", monospace`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
 
-      const px = pointerRef.current.x;
-      const py = pointerRef.current.y;
-      const hasPointer = pointerRef.current.active;
+      const animate = !motion.matches;
+      const { x: px, y: py, active } = pointerRef.current;
+      const trail = inkTrailRef.current;
+      while (trail.length && time - trail[0].time >= INK_TRAIL_MS) trail.shift();
+      const wetInk = animate
+        ? trail.map((sample) => ({
+            ...sample,
+            strength: Math.min(1, 1 - (time - sample.time) / INK_TRAIL_MS) ** 2,
+          }))
+        : [];
 
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const idx = (r * cols + c) * 4;
-          const R = data[idx];
-          const G = data[idx + 1];
-          const B = data[idx + 2];
-          let lum = (0.299 * R + 0.587 * G + 0.114 * B) / 255;
-          lum = Math.pow(lum, 0.82);
-
           const cx = c * cell + cell / 2;
           const cy = r * cell + cell / 2;
-
           let boost = 0;
-          if (hasPointer) {
-            const dx = cx - px;
-            const dy = cy - py;
-            const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < 76) {
-              boost = (1 - dist / 76) * 0.42;
-            }
+          if (animate && active) {
+            const distance = Math.hypot(cx - px, cy - py);
+            boost = Math.max(0, 1 - distance / 76) * 0.42;
           }
 
-          // Subtle ambient breath wave
-          const wave = Math.sin(time * 0.0014 + c * 0.15 + r * 0.12) * 0.03;
-          lum = Math.max(0, Math.min(1, lum + boost + wave));
+          let ink = 0;
+          for (const sample of wetInk) {
+            const dx = cx - sample.x;
+            const dy = cy - sample.y;
+            const distance = dx * dx + dy * dy;
+            const weight = Math.max(0, 1 - distance / (38 * 38)) * sample.strength;
+            ink = Math.max(ink, weight);
+          }
 
+          const wave = animate ? Math.sin(time * 0.0014 + c * 0.15 + r * 0.12) * 0.03 : 0;
+          const light = luminance[r * cols + c] + boost + wave + ink * 0.14;
+          const lum = Math.max(0, Math.min(1, light));
           if (lum < 0.07) continue;
 
           if (mode === 'ascii') {
-            const charIdx = Math.min(
-              ASCII_RAMP.length - 1,
-              Math.floor(lum * (ASCII_RAMP.length - 1))
-            );
-            const ch = ASCII_RAMP[charIdx];
+            const ch = ASCII_RAMP[Math.floor(lum * (ASCII_RAMP.length - 1))];
             if (boost > 0.14 || lum > 0.68) {
               ctx.fillStyle = `rgba(244, 237, 232, ${0.74 + lum * 0.26})`;
             } else if (lum > 0.38) {
@@ -135,9 +145,13 @@ export function ProfileAndAscii({
               ctx.fillStyle = `rgba(200, 114, 120, ${0.42 + lum * 0.55})`;
             }
             ctx.fillText(ch, cx, cy);
+            if (ink > 0.2) {
+              ctx.strokeStyle = `rgba(194, 112, 123, ${ink * 0.9})`;
+              ctx.lineWidth = ink * 1.45;
+              ctx.strokeText(ch, cx, cy);
+            }
           } else {
-            // Halftone dither mode (Cashmere, Champagne & Dusty Rose engraving)
-            const radius = (lum * cell) * 0.46;
+            const radius = cell * (lum * 0.46 + ink * 0.11);
             ctx.beginPath();
             ctx.arc(cx, cy, Math.max(0.7, radius), 0, Math.PI * 2);
             ctx.fillStyle =
@@ -152,20 +166,61 @@ export function ProfileAndAscii({
       }
 
       ctx.restore();
-      rafId = requestAnimationFrame(renderFrame);
+      if (animate && visible) rafId = requestAnimationFrame(renderFrame);
     };
 
-    rafId = requestAnimationFrame(renderFrame);
-    return () => cancelAnimationFrame(rafId);
-  }, [mode]);
+    const requestFrame = () => {
+      if (!rafId) rafId = requestAnimationFrame(renderFrame);
+    };
+    const clearInk = () => {
+      inkTrailRef.current = [];
+      pointerRef.current.active = false;
+    };
+    const visibilityObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) {
+        requestFrame();
+      } else {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+        clearInk();
+      }
+    });
+    const resizeObserver = new ResizeObserver(requestFrame);
+    const onMotionChange = () => {
+      clearInk();
+      if (visible) requestFrame();
+    };
+
+    visibilityObserver.observe(canvas);
+    resizeObserver.observe(canvas);
+    motion.addEventListener('change', onMotionChange);
+    requestFrame();
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      visibilityObserver.disconnect();
+      resizeObserver.disconnect();
+      motion.removeEventListener('change', onMotionChange);
+      clearInk();
+    };
+  }, [mode, portrait]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    pointerRef.current = {
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-      active: true,
-    };
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    pointerRef.current = { x, y, active: true };
+
+    const trail = inkTrailRef.current;
+    const previous = trail[trail.length - 1];
+    const time = performance.now();
+    if (previous && time - previous.time < 45 && Math.hypot(x - previous.x, y - previous.y) < 10) {
+      return;
+    }
+
+    trail.push({ x, y, time });
+    if (trail.length > MAX_INK_SAMPLES) trail.shift();
   };
 
   const handlePointerLeave = () => {
@@ -201,6 +256,13 @@ export function ProfileAndAscii({
                   onPointerMove={handlePointerMove}
                   onPointerDown={handlePointerMove}
                   onPointerLeave={handlePointerLeave}
+                  onPointerUp={(event) => {
+                    if (event.pointerType !== 'mouse') handlePointerLeave();
+                  }}
+                  onPointerCancel={() => {
+                    handlePointerLeave();
+                    inkTrailRef.current = [];
+                  }}
                   className="w-full h-full block touch-none cursor-crosshair"
                   aria-label="Interactive ASCII texture portrait of Aviral Joshi"
                 />

@@ -1,12 +1,17 @@
 import { Github, Linkedin, Mail, MessageSquare } from 'lucide-react';
 import { HashScrambleText } from './HashScrambleText';
 import { PROFILE } from '../data/portfolio';
+import { useInView } from '../hooks/useInView';
 
 interface FooterProps {
   onScrollTo: (id: string) => void;
 }
 
 export function Footer({ onScrollTo }: FooterProps) {
+  const { ref: watermarkRef, inView: watermarkInView } = useInView<HTMLDivElement>({
+    threshold: 0.2,
+  });
+
   return (
     <footer className="relative isolate overflow-hidden bg-[var(--footer-bg)] text-[#F4EDE8] pt-16 sm:pt-24 pb-12">
       {/* Translucent Halftone / Engraving Backdrop derived from landing.webp */}
@@ -24,11 +29,14 @@ export function Footer({ onScrollTo }: FooterProps) {
 
       {/* Massive Low-Opacity Watermark */}
       <div
+        ref={watermarkRef}
         aria-hidden="true"
+        data-visible={watermarkInView}
         className="pointer-events-none select-none absolute inset-x-0 top-14 sm:top-10 flex justify-center overflow-hidden"
       >
-        <span className="font-display font-bold uppercase leading-none text-[#F4EDE8]/[0.09] text-[22vw] sm:text-[18vw] whitespace-nowrap tracking-tight">
+        <span className="footer-letterpress relative font-display font-bold uppercase leading-none text-[22vw] sm:text-[18vw] whitespace-nowrap tracking-tight">
           APOCALYPSE
+          <span className="footer-letterpress-light absolute inset-0">APOCALYPSE</span>
         </span>
       </div>
 

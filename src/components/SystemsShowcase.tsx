@@ -33,7 +33,7 @@ function ProjectCard({ sys, index, detailMode }: ProjectCardProps) {
           '--col-delay-lg': colDelayLg,
         } as CSSProperties
       }
-      className="project-card-shell group flex flex-col surface-card p-4 sm:p-5 md:hover:-translate-y-0.5"
+      className="project-card-shell flex flex-col surface-card p-4 sm:p-5"
     >
       {/* 1. Video Viewport Arrives First (Shutter Curtain + Rose-Champagne Scanline Sweep) */}
       <div
@@ -45,18 +45,19 @@ function ProjectCard({ sys, index, detailMode }: ProjectCardProps) {
           <img
             src={sys.screenshotSrc}
             alt={`${sys.name} preview`}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="project-media w-full h-full object-cover"
           />
         ) : (
           <LazyVideo
             src={sys.videoSrc}
             title={sys.name}
-            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            className="project-media w-full h-full object-cover"
           />
         )}
 
         {/* Luminous Archival Scanline Sweep */}
         <div className="video-scanline" aria-hidden="true" />
+        <div className="project-frame-reflection" aria-hidden="true" />
 
         {/* Subtle Corner Index Stamp */}
         <span className="video-index-badge pointer-events-none absolute top-2.5 left-2.5 px-2 py-0.5 rounded-[2px] bg-[#1B1416]/85 backdrop-blur-sm border border-white/15 font-mono-tech text-[10px] tracking-[0.12em] text-[#F4EDE8]">
@@ -158,7 +159,7 @@ export function SystemsShowcase() {
   return (
     <section
       id="systems"
-      className="section-band bg-[var(--bg-surface)]/55 border-b border-[var(--rule-hairline)]"
+      className="section-band section-engraving bg-[var(--bg-surface)]/55 border-b border-[var(--rule-hairline)]"
     >
       <div className="shell-container">
         <div

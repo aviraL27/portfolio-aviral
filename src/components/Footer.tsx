@@ -123,32 +123,12 @@ export function Footer({ onScrollTo }: FooterProps) {
             <ul className="space-y-2 font-mono-tech text-[11px] tracking-[0.1em] uppercase">
               <li>
                 <a
-                  href="https://github.com/aviraL27/llm-gateway"
+                  href="https://github.com/CRISPR-ORG/techpulse"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:underline"
                 >
-                  LLM GATEWAY
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/aviraL27/analysis-platform"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:underline"
-                >
-                  ANALYTIQ
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://github.com/aviraL27/SatyaPramaan"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="hover:underline"
-                >
-                  SATYAPRAMAAN
+                  TECHPULSE
                 </a>
               </li>
               <li>
@@ -163,12 +143,32 @@ export function Footer({ onScrollTo }: FooterProps) {
               </li>
               <li>
                 <a
+                  href="https://github.com/aviraL27/kage"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:underline"
+                >
+                  KAGE
+                </a>
+              </li>
+              <li>
+                <a
                   href="https://github.com/aviraL27/FleetTrack"
                   target="_blank"
                   rel="noreferrer"
                   className="hover:underline"
                 >
                   FLEETTRACK
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://github.com/aviraL27/SatyaPramaan"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:underline"
+                >
+                  SATYAPRAMAAN
                 </a>
               </li>
             </ul>

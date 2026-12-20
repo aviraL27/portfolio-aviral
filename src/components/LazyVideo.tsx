@@ -57,6 +57,7 @@ export function LazyVideo({
       src={src}
       poster={poster}
       title={title}
+      aria-hidden="true"
       autoPlay={eager}
       muted
       loop

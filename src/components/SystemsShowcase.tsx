@@ -45,6 +45,8 @@ function ProjectCard({ sys, index, detailMode }: ProjectCardProps) {
           <img
             src={sys.screenshotSrc}
             alt={`${sys.name} preview`}
+            loading="lazy"
+            decoding="async"
             className="project-media w-full h-full object-cover"
           />
         ) : (

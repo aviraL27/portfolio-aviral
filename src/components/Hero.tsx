@@ -87,6 +87,8 @@ function HeroEngraving() {
             className="hero-engraving-sky"
             width={1200}
             height={675}
+            fetchPriority="high"
+            decoding="async"
           />
           <div className="hero-engraving-horizon" aria-hidden="true" />
           <div className="hero-engraving-riders" aria-hidden="true" />
